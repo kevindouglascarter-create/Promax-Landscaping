@@ -271,16 +271,143 @@
     .alz-home-desktop {
       width: 100%;
       height: 100%;
-      display: block;
+      display: flex;
+      flex-direction: column;
       position: relative;
+      overflow: hidden;
+      background: #18361c;
       cursor: pointer;
     }
 
-    .alz-home-desktop img {
+    .alz-hd-top {
+      position: relative;
+      flex: 0 0 66%;
+      width: 100%;
+      overflow: hidden;
+      background: #234d28;
+    }
+
+    .alz-hd-top img {
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
+      object-position: 50% 2%;
       display: block;
+    }
+
+    .alz-hd-top::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 28, 15, 0.2) 0%, rgba(12, 28, 15, 0) 40%);
+      pointer-events: none;
+    }
+
+    .alz-hd-arc-wrap {
+      position: absolute;
+      top: calc(-10 * var(--px));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .alz-hd-arc-svg {
+      width: calc(1200 * var(--px));
+      max-width: 97%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 calc(5 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.5));
+    }
+
+    .alz-hd-arc-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 92px;
+      letter-spacing: -0.01em;
+      fill: #FFFFFF;
+      stroke: #142c17;
+      stroke-width: 16px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
+    }
+
+    .alz-hd-bottom {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #1b3a1f 0%, #152e19 100%);
+      border-top: calc(2 * var(--px)) solid rgba(142, 224, 52, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(8 * var(--px)) calc(52 * var(--px));
+    }
+
+    .alz-hd-inner {
+      width: 100%;
+      max-width: calc(1140 * var(--px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(36 * var(--px));
+    }
+
+    .alz-hd-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(8 * var(--px));
+      min-width: 0;
+    }
+
+    .alz-hd-owner {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: calc(41 * var(--px));
+      line-height: 1.05;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .alz-hd-owner span {
+      font-weight: 700;
+      font-size: calc(30 * var(--px));
+      color: #f0f7ec;
+    }
+
+    .alz-hd-rule {
+      width: calc(500 * var(--px));
+      max-width: 100%;
+      height: calc(4 * var(--px));
+      background: #8be02f;
+      border-radius: 999px;
+    }
+
+    .alz-hd-phone {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: calc(47 * var(--px));
+      line-height: 1.05;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .alz-hd-ph-lbl {
+      color: #8be02f;
+      margin-right: calc(8 * var(--px));
+    }
+
+    .alz-hd-tree {
+      height: calc(144 * var(--px));
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+      filter: drop-shadow(0 calc(4 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.35));
     }
 
     .alz-home-mobile {
@@ -336,7 +463,7 @@
     .alz-hm-title {
       font-family: 'Poppins', sans-serif;
       font-weight: 800;
-      font-size: calc(29 * var(--px));
+      font-size: calc(34 * var(--px));
       line-height: 1.05;
       color: #FFFFFF;
       letter-spacing: -0.01em;
@@ -1277,9 +1404,57 @@
 
         <!-- PANEL 0: HOME (FRONT FACE) -->
         <section class="alz-panel alz-home-panel is-active" id="panelHome" aria-label="Home — Business Card Front">
-          <!-- Desktop / Landscape: Full-bleed remastered Front Business Card -->
+          <!-- Desktop / Landscape: Crisp, distortion-free Front Business Card composition -->
           <div class="alz-home-desktop" id="homeDesktopTrigger" title="Tap to view Services">
-            <img id="homeDesktopImg" src="/src/assets/images/promax_front_card_clean_1798483661910.jpg" alt="Promax Landscaping — Mario Miguel, Owner — (865) 236-6890" referrerpolicy="no-referrer" />
+            <div class="alz-hd-top">
+              <img id="homeDesktopImg" src="/src/assets/images/promax_striped_lawn_1798483524609.jpg" alt="Promax Landscaping freshly striped lawn and estate care in Knoxville, TN" referrerpolicy="no-referrer" />
+              <div class="alz-hd-arc-wrap" aria-hidden="false">
+                <svg class="alz-hd-arc-svg" viewBox="0 0 1120 195" role="img" aria-label="Promax Landscaping">
+                  <defs>
+                    <path id="promaxTitleArc" d="M 28 168 Q 560 28 1092 168" fill="none" />
+                  </defs>
+                  <text class="alz-hd-arc-text">
+                    <textPath href="#promaxTitleArc" startOffset="50%" text-anchor="middle" id="homeDesktopTitle">Promax Landscaping</textPath>
+                  </text>
+                </svg>
+              </div>
+            </div>
+            <div class="alz-hd-bottom">
+              <div class="alz-hd-inner">
+                <div class="alz-hd-left">
+                  <div class="alz-hd-owner" id="homeDesktopOwner">Mario Miguel, <span>Owner</span></div>
+                  <div class="alz-hd-rule"></div>
+                  <div class="alz-hd-phone"><span class="alz-hd-ph-lbl">Ph:</span><span id="homeDesktopPhone">(865) 236-6890</span></div>
+                </div>
+                <svg class="alz-hd-tree" viewBox="0 0 180 180" aria-hidden="true">
+                  <!-- Sculpted trunk & branches -->
+                  <path d="M84 114 C85 135 81 156 68 172 L114 172 C101 156 97 135 98 114 Z" fill="#8b4d22" />
+                  <path d="M88 116 C89 138 86 158 76 172 L92 172 C92 152 93 134 94 116 Z" fill="#a8632e" />
+                  <path d="M89 126 L64 98 L72 94 L91 114 Z" fill="#7c431d" />
+                  <path d="M93 124 L118 96 L110 92 L91 112 Z" fill="#7c431d" />
+                  <!-- Deep shadow foliage -->
+                  <circle cx="52" cy="84" r="24" fill="#469e18" />
+                  <circle cx="128" cy="84" r="24" fill="#469e18" />
+                  <circle cx="72" cy="96" r="22" fill="#3f9114" />
+                  <circle cx="108" cy="96" r="22" fill="#3f9114" />
+                  <!-- Mid bright emerald foliage -->
+                  <circle cx="44" cy="70" r="21" fill="#63bd1f" />
+                  <circle cx="136" cy="70" r="21" fill="#63bd1f" />
+                  <circle cx="64" cy="54" r="25" fill="#6cc722" />
+                  <circle cx="116" cy="54" r="25" fill="#6cc722" />
+                  <circle cx="90" cy="76" r="30" fill="#5cb81c" />
+                  <!-- Sunlit lime-green crown highlights -->
+                  <circle cx="90" cy="40" r="25" fill="#88e02c" />
+                  <circle cx="68" cy="44" r="19" fill="#92e835" />
+                  <circle cx="112" cy="44" r="19" fill="#86de2a" />
+                  <circle cx="54" cy="64" r="15" fill="#8ae22f" />
+                  <circle cx="126" cy="64" r="15" fill="#80d926" />
+                  <circle cx="90" cy="58" r="20" fill="#9ef042" />
+                  <circle cx="76" cy="34" r="12" fill="#a8f550" />
+                  <circle cx="104" cy="36" r="11" fill="#9cf040" />
+                </svg>
+              </div>
+            </div>
           </div>
 
           <!-- Portrait Mobile / Tablet: Crisp non-stretched portrait hero -->
@@ -1491,7 +1666,8 @@
         {
           type: 'image',
           src: '/src/assets/images/promax_striped_lawn_1798483524609.jpg',
-          caption: 'Precision Striped Lawn Mowing & Estate Care'
+          caption: 'Precision Striped Lawn Mowing & Estate Care',
+          focal: '50% 6%'
         },
         {
           type: 'image',
@@ -1559,7 +1735,18 @@
       brandLine2Nodes.forEach(function (el) { el.textContent = CLIENT_CONFIG.brandLine2; });
 
       var homeDesktopImg = document.getElementById('homeDesktopImg');
-      if (homeDesktopImg) homeDesktopImg.src = CLIENT_CONFIG.homeGraphicDesktopUrl;
+      if (homeDesktopImg) homeDesktopImg.src = '/src/assets/images/promax_striped_lawn_1798483524609.jpg';
+
+      var homeDesktopTitle = document.getElementById('homeDesktopTitle');
+      if (homeDesktopTitle) homeDesktopTitle.textContent = CLIENT_CONFIG.businessName;
+
+      var homeDesktopOwner = document.getElementById('homeDesktopOwner');
+      if (homeDesktopOwner) {
+        homeDesktopOwner.innerHTML = CLIENT_CONFIG.ownerFull + ', <span>' + CLIENT_CONFIG.ownerTitle + '</span>';
+      }
+
+      var homeDesktopPhone = document.getElementById('homeDesktopPhone');
+      if (homeDesktopPhone) homeDesktopPhone.textContent = CLIENT_CONFIG.primaryPhone;
 
       var homeMobileHeroImg = document.getElementById('homeMobileHeroImg');
       if (homeMobileHeroImg) homeMobileHeroImg.src = CLIENT_CONFIG.homeGraphicMobileHeroUrl;
@@ -1775,6 +1962,7 @@
           if (!galMainVid.paused) galMainVid.pause();
           galMainImg.src = item.src;
           galMainImg.alt = item.caption;
+          galMainImg.style.objectPosition = item.focal || '50% 50%';
         }
 
         galCounter.textContent = (galleryIndex + 1) + ' / ' + total;
