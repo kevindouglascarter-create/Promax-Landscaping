@@ -658,8 +658,8 @@
       font-size: calc(22 * var(--px));
     }
 
-    html.alz-ph:not(.alz-ios) .alz-srv-title {
-      font-size: calc(19.5 * var(--px));
+    html.alz-ph .alz-srv-title {
+      display: none;
     }
 
     .alz-srv-sub {
@@ -675,6 +675,10 @@
     html.alz-m .alz-srv-sub {
       font-size: calc(10.5 * var(--px));
       margin-top: calc(2.5 * var(--px));
+    }
+
+    html.alz-ph .alz-srv-sub {
+      margin-top: 0;
     }
 
     /* Centered bullet list of all card services */
@@ -695,7 +699,12 @@
     }
 
     html.alz-ph .alz-srv-bullets {
-      display: none;
+      display: flex;
+      gap: calc(4 * var(--px)) calc(8 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-bullets {
+      gap: calc(3.5 * var(--px)) calc(7.5 * var(--px));
     }
 
     .alz-srv-bullets li {
@@ -712,6 +721,16 @@
     html.alz-m .alz-srv-bullets li {
       font-size: calc(11.5 * var(--px));
       gap: calc(4.5 * var(--px));
+    }
+
+    html.alz-ph .alz-srv-bullets li {
+      font-size: calc(11 * var(--px));
+      gap: calc(4 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-bullets li {
+      font-size: calc(10.5 * var(--px));
+      gap: calc(3.5 * var(--px));
     }
 
     .alz-srv-bullets li::before {
@@ -746,11 +765,11 @@
     }
 
     html.alz-ph .alz-srv-grid {
-      max-height: calc(360 * var(--px));
+      max-height: calc(300 * var(--px));
     }
 
     html.alz-ph:not(.alz-ios) .alz-srv-grid {
-      gap: calc(8 * var(--px));
+      gap: calc(7 * var(--px));
     }
 
     .alz-srv-card {
@@ -1174,7 +1193,7 @@
       align-items: center;
       gap: calc(5 * var(--px));
       font-family: 'Roboto', sans-serif;
-      font-weight: 600;
+      font-weight: 500;
       font-size: calc(16 * var(--px));
       line-height: 1.25;
       color: #FFFFFF;
@@ -1183,26 +1202,34 @@
     }
 
     #quoteHoursLine {
-      white-space: nowrap;
-      font-weight: 600;
+      display: inline-block;
+      white-space: nowrap !important;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       color: #FFFFFF;
+      transform-origin: center center;
     }
 
     html.alz-m .alz-q-hours {
-      font-size: calc(13.5 * var(--px));
+      font-size: calc(13.2 * var(--px));
       gap: calc(4 * var(--px));
     }
 
     html.alz-ph:not(.alz-ios) .alz-q-hours {
-      font-size: clamp(11.5px, 3.55vw, 14px);
+      font-size: clamp(10.5px, 3.2vw, 13.5px);
       gap: 4px;
     }
 
     .alz-q-hours .alz-q-sunday {
+      display: inline-block;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.78);
       font-size: calc(14 * var(--px));
-      white-space: nowrap;
+      white-space: nowrap !important;
+      word-break: keep-all;
+      transform-origin: center center;
     }
 
     html.alz-m .alz-q-hours .alz-q-sunday {
@@ -1210,7 +1237,7 @@
     }
 
     html.alz-ph:not(.alz-ios) .alz-q-hours .alz-q-sunday {
-      font-size: clamp(10.5px, 3.15vw, 12.5px);
+      font-size: clamp(10px, 3vw, 12.5px);
     }
 
     .alz-q-divider {
@@ -1232,12 +1259,15 @@
     }
 
     .alz-q-creds {
+      display: inline-block;
       font-family: 'Poppins', sans-serif;
       font-weight: 600;
       font-size: calc(15 * var(--px));
       color: var(--acc);
       letter-spacing: 0.03em;
-      white-space: nowrap;
+      white-space: nowrap !important;
+      word-break: keep-all;
+      transform-origin: center center;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
     }
@@ -1937,8 +1967,8 @@
       facebookUrl: '',
       directoryUrl: 'https://knoxvilleneighborhoodservices.com',
       tagline: 'Commercial / Residential \u2022 Reasonable Rates',
-      hoursLine: 'Business Hours: Mon\u2013Sat 7:00 AM \u2013 6:00 PM',
-      sundayLine: 'Commercial & Residential \u2022 Free Estimates',
+      hoursLine: 'Business\u00A0Hours:\u00A0Mon\u2060\u2013\u2060Sat\u00A07:00\u00A0AM\u00A0\u2060\u2013\u2060\u00A06:00\u00A0PM',
+      sundayLine: 'Commercial\u00A0&\u00A0Residential\u00A0\u2022\u00A0Free\u00A0Estimates',
       quoteBadgeText: 'Commercial / Residential \u2022 20-Mile Radius of 37923',
 
       homeGraphicDesktopUrl: '/src/assets/images/promax_front_card_clean_1798483661910.jpg',
@@ -2398,6 +2428,9 @@
         });
         currentPage = pageIdx;
         syncNavStates(pageIdx);
+        if (typeof fitAllTitles === 'function') {
+          window.requestAnimationFrame(fitAllTitles);
+        }
       }
 
       function navigateTo(targetPage) {
@@ -2554,18 +2587,23 @@
         var qBody = document.querySelector('.alz-quote-body');
         if (!qBody) return;
         var qs = window.getComputedStyle(qBody);
-        var maxW = qBody.clientWidth - parseFloat(qs.paddingLeft || 0) - parseFloat(qs.paddingRight || 0) - 8;
+        var maxW = qBody.clientWidth - parseFloat(qs.paddingLeft || 0) - parseFloat(qs.paddingRight || 0) - 12;
         if (!maxW || maxW <= 0) return;
         ['quoteHoursLine', 'quoteSundayLine', 'quoteBadgeText'].forEach(function (id) {
           var el = document.getElementById(id);
           if (!el) return;
           el.style.fontSize = '';
-          var guard = 0;
-          while (el.scrollWidth > maxW && guard < 24) {
-            var cs = parseFloat(window.getComputedStyle(el).fontSize);
-            if (!cs || cs <= 9.5) break;
-            el.style.fontSize = (cs - 0.5) + 'px';
-            guard++;
+          el.style.transform = '';
+          var rectW = el.getBoundingClientRect().width;
+          if (rectW > maxW && rectW > 0) {
+            var baseCs = parseFloat(window.getComputedStyle(el).fontSize) || 13;
+            var targetCs = Math.max(9, Math.floor(baseCs * (maxW / rectW) * 10) / 10);
+            el.style.fontSize = targetCs + 'px';
+            var afterW = el.getBoundingClientRect().width;
+            if (afterW > maxW && afterW > 0) {
+              var scale = (maxW / afterW).toFixed(4);
+              el.style.transform = 'scale(' + scale + ')';
+            }
           }
         });
       }
