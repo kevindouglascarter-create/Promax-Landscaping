@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -37,13 +37,22 @@
       "@type": "Person",
       "name": "Mario Miguel"
     },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Knoxville",
+      "addressRegion": "TN",
+      "postalCode": "37923",
+      "addressCountry": "US"
+    },
     "areaServed": {
-      "@type": "City",
-      "name": "Knoxville",
-      "containedInPlace": {
-        "@type": "State",
-        "name": "Tennessee"
-      }
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.932,
+        "longitude": -84.083,
+        "postalCode": "37923"
+      },
+      "geoRadius": "32187"
     },
     "priceRange": "$$",
     "description": "Commercial and residential lawn care and landscaping services in Knoxville, TN including mowing, mulching, bush trimming, tree cutting, sod installation, fire pits, river rock, aeration, seeding, pressure washing, weed pulling, and gutter cleaning.",
@@ -89,7 +98,7 @@
         doc.classList.toggle('alz-mt', isAlzMt);
         doc.classList.toggle('alz-tab', isAlzTab);
         doc.classList.toggle('alz-ios', isIos);
-        if (window.scrollX !== 0 || window.scrollY !== 0) {
+        if (!isIos && (window.scrollX !== 0 || window.scrollY !== 0)) {
           window.scrollTo(0, 0);
         }
       }
@@ -118,7 +127,7 @@
       --back: #0d2112;
       --action: #227a34;
       --acc: #8ee034;
-      --nav-gold: #F5B800;
+      --nav-gold: #8ee034;
 
       /* Exact proportional scaling: Desktop / Landscape 1366x768 */
       --px: min(calc(100vw / 1366), calc(100dvh / 768));
@@ -160,6 +169,43 @@
       display: flex;
       flex-direction: column;
       z-index: 1;
+    }
+
+    /* iPhone Safari (html.alz-ios): enable native swipe-to-shrink address bar to compact pill */
+    html.alz-ios {
+      --px: min(calc(100vw / 375), calc(100dvh / 812));
+      position: static;
+      inset: auto;
+      height: auto;
+      overflow-x: clip;
+      overflow-y: visible;
+      overscroll-behavior-x: none;
+      overscroll-behavior-y: auto;
+      touch-action: pan-y;
+    }
+
+    html.alz-ios body {
+      position: static;
+      inset: auto;
+      height: auto;
+      min-height: calc(100lvh + 40px);
+      overflow-x: clip;
+      overflow-y: visible;
+      overscroll-behavior-x: none;
+      overscroll-behavior-y: auto;
+      touch-action: pan-y;
+    }
+
+    html.alz-ios .alz-app {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      inset: auto;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: pan-y;
     }
 
     /* ===================================================================
@@ -241,8 +287,7 @@
       line-height: 1.15;
       color: #FFFFFF;
       white-space: nowrap;
-      display: block;
-      max-width: 100%;
+      display: inline-block;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
     }
@@ -305,7 +350,7 @@
 
     .alz-hd-arc-wrap {
       position: absolute;
-      top: calc(-10 * var(--px));
+      top: calc(-14 * var(--px));
       left: 0;
       right: 0;
       display: flex;
@@ -315,23 +360,72 @@
     }
 
     .alz-hd-arc-svg {
-      width: calc(1200 * var(--px));
-      max-width: 97%;
+      width: calc(1300 * var(--px));
+      max-width: 98%;
       height: auto;
+      aspect-ratio: 1180 / 210;
+      display: block;
       overflow: visible;
-      filter: drop-shadow(0 calc(5 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 calc(5 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.52));
+    }
+
+    .alz-hd-arc-svg-stack {
+      display: none;
+      width: calc(700 * var(--px));
+      max-width: 86%;
+      height: auto;
+      aspect-ratio: 1000 / 296;
+      overflow: visible;
+      filter: drop-shadow(0 calc(5 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.54));
     }
 
     .alz-hd-arc-text {
       font-family: 'Poppins', sans-serif;
       font-weight: 800;
-      font-size: 92px;
-      letter-spacing: -0.01em;
+      font-size: 86px;
       fill: #FFFFFF;
       stroke: #142c17;
-      stroke-width: 16px;
+      stroke-width: 15px;
       stroke-linejoin: round;
       paint-order: stroke fill;
+    }
+
+    .alz-hd-arc-text-l1 {
+      font-size: 138px;
+      stroke-width: 18px;
+    }
+
+    .alz-hd-arc-text-l2 {
+      font-size: 124px;
+      stroke-width: 17px;
+    }
+
+    /* Mobile & Tablet (portrait & landscape): center enlarged 2-line title inside the hero image */
+    html.alz-m .alz-hd-arc-wrap,
+    html.alz-tab .alz-hd-arc-wrap {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 0 calc(8 * var(--px));
+    }
+
+    html.alz-m .alz-hd-arc-svg-wide,
+    html.alz-tab .alz-hd-arc-svg-wide {
+      display: none;
+    }
+
+    html.alz-m .alz-hd-arc-svg-stack,
+    html.alz-tab .alz-hd-arc-svg-stack {
+      display: block;
+    }
+
+    /* Landscape Tablet: bold 2-line title centered in hero image */
+    html.alz-tab:not(.alz-m) .alz-hd-arc-svg-stack {
+      width: calc(740 * var(--px));
+      max-width: 84%;
     }
 
     .alz-hd-bottom {
@@ -403,153 +497,98 @@
     }
 
     .alz-hd-tree {
-      height: calc(144 * var(--px));
+      height: calc(152 * var(--px));
+      max-height: 100%;
       width: auto;
       flex: 0 0 auto;
       display: block;
-      filter: drop-shadow(0 calc(4 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.35));
+      object-fit: contain;
+      filter: drop-shadow(0 calc(4 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.38));
     }
 
-    .alz-home-mobile {
-      display: none;
-      width: 100%;
-      height: 100%;
-      flex-direction: column;
-      background: linear-gradient(180deg, #1b3820 0%, #112414 100%);
-      overflow: hidden;
+    /* Portrait Mobile & Portrait Tablet: match Desktop Home layout proportionally */
+    html.alz-m .alz-hd-top {
+      flex: 0 0 65%;
     }
 
-    html.alz-m .alz-home-desktop {
-      display: none;
+    html.alz-m .alz-hd-top img {
+      object-position: 50% 6%;
     }
 
-    html.alz-m .alz-home-mobile {
-      display: flex;
+    html.alz-m .alz-hd-arc-svg-stack {
+      width: 96%;
+      max-width: 96%;
     }
 
-    .alz-hm-top {
-      position: relative;
-      flex: 0 0 43%;
-      width: 100%;
-      overflow: hidden;
-      background: #234d28;
+    html.alz-m .alz-hd-bottom {
+      padding: calc(12 * var(--px)) calc(14 * var(--px));
     }
 
-    .alz-hm-top img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 45%;
-      display: block;
+    html.alz-m .alz-hd-inner {
+      max-width: calc(440 * var(--px));
+      gap: calc(10 * var(--px));
     }
 
-    .alz-hm-top::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(10, 24, 12, 0.32) 0%, rgba(10, 24, 12, 0.05) 45%, rgba(20, 44, 24, 0.94) 100%);
+    html.alz-m .alz-hd-left {
+      gap: calc(7 * var(--px));
+      flex: 1 1 auto;
     }
 
-    .alz-hm-title-wrap {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(18 * var(--px) + env(safe-area-inset-top, 0px));
-      z-index: 2;
-      text-align: center;
-      padding: 0 calc(14 * var(--px));
+    html.alz-m .alz-hd-owner {
+      font-size: calc(20.5 * var(--px));
     }
 
-    .alz-hm-title {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: calc(34 * var(--px));
-      line-height: 1.05;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-      text-shadow:
-        -2px -2px 0 #142816,
-         2px -2px 0 #142816,
-        -2px  2px 0 #142816,
-         2px  2px 0 #142816,
-         0px  4px 10px rgba(0, 0, 0, 0.65);
+    html.alz-m .alz-hd-owner span {
+      font-size: calc(15 * var(--px));
     }
 
-    .alz-hm-body {
-      flex: 1 1 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(10 * var(--px)) calc(18 * var(--px)) calc(14 * var(--px));
-      text-align: center;
+    html.alz-m .alz-hd-rule {
+      width: calc(210 * var(--px));
+      height: calc(3 * var(--px));
     }
 
-    .alz-hm-card-frame {
-      width: 100%;
-      max-width: calc(336 * var(--px));
-      aspect-ratio: 7 / 4;
-      border-radius: calc(8 * var(--px));
-      overflow: hidden;
-      border: calc(2 * var(--px)) solid rgba(142, 224, 52, 0.55);
-      box-shadow: 0 calc(8 * var(--px)) calc(22 * var(--px)) rgba(0, 0, 0, 0.55);
-      background: #1a331d;
-      flex: 0 0 auto;
+    html.alz-m .alz-hd-phone {
+      font-size: calc(21 * var(--px));
     }
 
-    .alz-hm-card-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    html.alz-m .alz-hd-ph-lbl {
+      margin-right: calc(4 * var(--px));
     }
 
-    .alz-hm-info {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: calc(5 * var(--px));
-      width: 100%;
+    html.alz-m .alz-hd-tree {
+      height: calc(102 * var(--px));
     }
 
-    .alz-hm-owner {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: calc(19 * var(--px));
-      color: #FFFFFF;
-      letter-spacing: 0.01em;
+    /* Portrait Tablet (iPad): generous framing inside wide portrait viewport */
+    html.alz-m.alz-tab .alz-hd-arc-svg-stack {
+      width: 88%;
+      max-width: 88%;
     }
 
-    .alz-hm-owner span {
-      font-weight: 500;
-      font-size: calc(14 * var(--px));
-      color: #d9edd0;
+    html.alz-m.alz-tab .alz-hd-inner {
+      max-width: calc(520 * var(--px));
+      gap: calc(20 * var(--px));
     }
 
-    .alz-hm-rule {
-      width: calc(220 * var(--px));
-      height: calc(2 * var(--px));
-      background: var(--acc);
-      border-radius: 2px;
+    html.alz-m.alz-tab .alz-hd-owner {
+      font-size: calc(25 * var(--px));
     }
 
-    .alz-hm-web {
-      font-family: 'Roboto', sans-serif;
-      font-weight: 700;
-      font-size: calc(14 * var(--px));
-      color: var(--acc);
-      text-decoration: none;
-      letter-spacing: 0.01em;
+    html.alz-m.alz-tab .alz-hd-owner span {
+      font-size: calc(18 * var(--px));
     }
 
-    .alz-hm-tagline {
-      font-family: 'Roboto Condensed', sans-serif;
-      font-weight: 600;
-      font-size: calc(12.5 * var(--px));
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
+    html.alz-m.alz-tab .alz-hd-rule {
+      width: calc(280 * var(--px));
+      height: calc(3.5 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-hd-phone {
+      font-size: calc(27 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-hd-tree {
+      height: calc(122 * var(--px));
     }
 
     /* ===================================================================
@@ -1032,7 +1071,6 @@
       height: calc(56 * var(--px));
     }
 
-    .alz-q-action-item:hover .alz-q-circle,
     .alz-q-action-item:active .alz-q-circle {
       background: #2b9440;
       transform: scale(1.05);
@@ -1256,7 +1294,6 @@
       flex: 0 0 auto;
     }
 
-    .alz-nav-pill:hover,
     .alz-nav-pill.is-active {
       background: var(--nav-gold);
       border-color: var(--nav-gold);
@@ -1331,7 +1368,6 @@
       transition: color 140ms ease;
     }
 
-    .alz-nav-circle-btn:hover .alz-nav-circle,
     .alz-nav-circle-btn.is-active .alz-nav-circle {
       background: var(--nav-gold);
       border-color: var(--nav-gold);
@@ -1339,7 +1375,6 @@
       box-shadow: none;
     }
 
-    .alz-nav-circle-btn:hover .alz-nav-circle-label,
     .alz-nav-circle-btn.is-active .alz-nav-circle-label {
       color: var(--nav-gold);
     }
@@ -1355,7 +1390,7 @@
       width: 100%;
       background: #FFFFFF;
       color: #111111;
-      padding: calc(8 * var(--px)) calc(16 * var(--px)) calc(10 * var(--px));
+      padding: calc(7 * var(--px)) calc(15 * var(--px)) calc(8 * var(--px));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1364,7 +1399,7 @@
     }
 
     html.alz-m .alz-footer {
-      padding: calc(8 * var(--px)) calc(10 * var(--px)) calc(10 * var(--px));
+      padding: calc(7 * var(--px)) calc(10 * var(--px)) calc(8 * var(--px));
     }
 
     #footerDirectoryLink {
@@ -1376,7 +1411,7 @@
       text-decoration: none;
       font-family: 'Roboto Condensed', sans-serif;
       font-weight: 700;
-      font-size: calc(30 * var(--px));
+      font-size: calc(24 * var(--px));
       line-height: 1.1;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -1385,7 +1420,7 @@
     }
 
     html.alz-m #footerDirectoryLink {
-      font-size: clamp(13px, 4.1vw, 17px);
+      font-size: clamp(12.5px, 3.7vw, 15.5px);
     }
 
     #footerDirectoryLink svg {
@@ -1393,6 +1428,201 @@
       height: 0.72em;
       flex: 0 0 auto;
       display: inline-block;
+    }
+
+    /* ===================================================================
+       5. IN-APP SERVICE AREA MODAL (ZIP 37923 NO-API-KEY GOOGLE MAPS EMBED)
+       =================================================================== */
+    .alz-area-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18 * var(--px));
+    }
+
+    .alz-area-modal.is-open {
+      display: flex;
+    }
+
+    .alz-area-dialog {
+      width: 100%;
+      max-width: calc(640 * var(--px));
+      background: #101d13;
+      border: 1px solid rgba(142, 224, 52, 0.45);
+      border-radius: calc(14 * var(--px));
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    html.alz-m .alz-area-dialog {
+      max-width: calc(345 * var(--px));
+    }
+
+    .alz-area-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12 * var(--px)) calc(16 * var(--px));
+      background: #000000;
+      border-bottom: 1px solid #333634;
+    }
+
+    .alz-area-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: calc(20 * var(--px));
+      color: #FFFFFF;
+    }
+
+    html.alz-m .alz-area-title {
+      font-size: calc(17 * var(--px));
+    }
+
+    .alz-area-close {
+      appearance: none;
+      -webkit-appearance: none;
+      width: calc(34 * var(--px));
+      height: calc(34 * var(--px));
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #151515;
+      color: #FFFFFF;
+      font-size: calc(20 * var(--px));
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .alz-area-map-wrap {
+      position: relative;
+      width: 100%;
+      height: calc(340 * var(--px));
+      background: #0a140c;
+      overflow: hidden;
+    }
+
+    html.alz-m .alz-area-map-wrap {
+      height: calc(292 * var(--px));
+    }
+
+    .alz-area-map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Visual 20-mile radius ring centered on 37923 at z=9 (~260px diameter = 40 mi across) */
+    .alz-area-radius-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .alz-area-radius-ring {
+      width: min(260px, 84%);
+      max-height: 88%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: rgba(34, 122, 52, 0.22);
+      border: 2.5px dashed #8ee034;
+      box-shadow: inset 0 0 24px rgba(142, 224, 52, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .alz-area-radius-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8ee034;
+      border: 2px solid #0a140c;
+      box-shadow: 0 0 0 4px rgba(142, 224, 52, 0.32);
+    }
+
+    .alz-area-radius-badge {
+      position: absolute;
+      top: calc(10 * var(--px));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 20, 12, 0.88);
+      color: #8ee034;
+      border: 1px solid rgba(142, 224, 52, 0.55);
+      border-radius: 999px;
+      padding: calc(4 * var(--px)) calc(12 * var(--px));
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: calc(12 * var(--px));
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    html.alz-m .alz-area-radius-badge {
+      font-size: calc(11 * var(--px));
+      padding: calc(3.5 * var(--px)) calc(10 * var(--px));
+    }
+
+    .alz-area-ftr {
+      padding: calc(12 * var(--px)) calc(16 * var(--px));
+      background: #0d1910;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(10 * var(--px));
+      flex-wrap: wrap;
+    }
+
+    .alz-area-zip-note {
+      font-family: 'Roboto', sans-serif;
+      font-size: calc(14 * var(--px));
+      color: #d9edd0;
+    }
+
+    html.alz-m .alz-area-zip-note {
+      font-size: calc(12.5 * var(--px));
+    }
+
+    .alz-area-ext {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      background: var(--action);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: calc(13.5 * var(--px));
+      padding: calc(8 * var(--px)) calc(14 * var(--px));
+      border-radius: 999px;
+    }
+
+    html.alz-m .alz-area-ext {
+      font-size: calc(12.5 * var(--px));
+      padding: calc(7 * var(--px)) calc(12 * var(--px));
+    }
+
+    .alz-area-ext svg {
+      width: 0.9em;
+      height: 0.9em;
+      flex: 0 0 auto;
     }
   </style>
 </head>
@@ -1409,12 +1639,24 @@
             <div class="alz-hd-top">
               <img id="homeDesktopImg" src="/src/assets/images/promax_striped_lawn_1798483524609.jpg" alt="Promax Landscaping freshly striped lawn and estate care in Knoxville, TN" referrerpolicy="no-referrer" />
               <div class="alz-hd-arc-wrap" aria-hidden="false">
-                <svg class="alz-hd-arc-svg" viewBox="0 0 1120 195" role="img" aria-label="Promax Landscaping">
+                <svg class="alz-hd-arc-svg alz-hd-arc-svg-wide" id="homeArcSvg" viewBox="0 0 1180 210" role="img" aria-label="Promax Landscaping">
                   <defs>
-                    <path id="promaxTitleArc" d="M 28 168 Q 560 28 1092 168" fill="none" />
+                    <path id="promaxTitleArc" d="M 32 184 Q 590 36 1148 184" fill="none" />
                   </defs>
-                  <text class="alz-hd-arc-text">
+                  <text class="alz-hd-arc-text" id="homeArcText">
                     <textPath href="#promaxTitleArc" startOffset="50%" text-anchor="middle" id="homeDesktopTitle">Promax Landscaping</textPath>
+                  </text>
+                </svg>
+                <svg class="alz-hd-arc-svg alz-hd-arc-svg-stack" id="homeArcSvgStack" viewBox="0 0 1000 296" role="img" aria-label="Promax Landscaping">
+                  <defs>
+                    <path id="promaxTitleArcL1" d="M 40 146 Q 500 94 960 146" fill="none" />
+                    <path id="promaxTitleArcL2" d="M 22 258 Q 500 206 978 258" fill="none" />
+                  </defs>
+                  <text class="alz-hd-arc-text alz-hd-arc-text-l1" id="homeArcTextL1">
+                    <textPath href="#promaxTitleArcL1" startOffset="50%" text-anchor="middle" id="homeStackLine1">Promax</textPath>
+                  </text>
+                  <text class="alz-hd-arc-text alz-hd-arc-text-l2" id="homeArcTextL2">
+                    <textPath href="#promaxTitleArcL2" startOffset="50%" text-anchor="middle" id="homeStackLine2">Landscaping</textPath>
                   </text>
                 </svg>
               </div>
@@ -1426,53 +1668,7 @@
                   <div class="alz-hd-rule"></div>
                   <div class="alz-hd-phone"><span class="alz-hd-ph-lbl">Ph:</span><span id="homeDesktopPhone">(865) 236-6890</span></div>
                 </div>
-                <svg class="alz-hd-tree" viewBox="0 0 180 180" aria-hidden="true">
-                  <!-- Sculpted trunk & branches -->
-                  <path d="M84 114 C85 135 81 156 68 172 L114 172 C101 156 97 135 98 114 Z" fill="#8b4d22" />
-                  <path d="M88 116 C89 138 86 158 76 172 L92 172 C92 152 93 134 94 116 Z" fill="#a8632e" />
-                  <path d="M89 126 L64 98 L72 94 L91 114 Z" fill="#7c431d" />
-                  <path d="M93 124 L118 96 L110 92 L91 112 Z" fill="#7c431d" />
-                  <!-- Deep shadow foliage -->
-                  <circle cx="52" cy="84" r="24" fill="#469e18" />
-                  <circle cx="128" cy="84" r="24" fill="#469e18" />
-                  <circle cx="72" cy="96" r="22" fill="#3f9114" />
-                  <circle cx="108" cy="96" r="22" fill="#3f9114" />
-                  <!-- Mid bright emerald foliage -->
-                  <circle cx="44" cy="70" r="21" fill="#63bd1f" />
-                  <circle cx="136" cy="70" r="21" fill="#63bd1f" />
-                  <circle cx="64" cy="54" r="25" fill="#6cc722" />
-                  <circle cx="116" cy="54" r="25" fill="#6cc722" />
-                  <circle cx="90" cy="76" r="30" fill="#5cb81c" />
-                  <!-- Sunlit lime-green crown highlights -->
-                  <circle cx="90" cy="40" r="25" fill="#88e02c" />
-                  <circle cx="68" cy="44" r="19" fill="#92e835" />
-                  <circle cx="112" cy="44" r="19" fill="#86de2a" />
-                  <circle cx="54" cy="64" r="15" fill="#8ae22f" />
-                  <circle cx="126" cy="64" r="15" fill="#80d926" />
-                  <circle cx="90" cy="58" r="20" fill="#9ef042" />
-                  <circle cx="76" cy="34" r="12" fill="#a8f550" />
-                  <circle cx="104" cy="36" r="11" fill="#9cf040" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Portrait Mobile / Tablet: Crisp non-stretched portrait hero -->
-          <div class="alz-home-mobile" id="homeMobileHero">
-            <div class="alz-hm-top">
-              <img id="homeMobileHeroImg" src="/src/assets/images/promax_mulching_beds_1798483259868.jpg" alt="Promax Landscaping freshly manicured lawn and mulch beds in Knoxville, TN" referrerpolicy="no-referrer" />
-              <div class="alz-hm-title-wrap">
-                <h1 class="alz-hm-title" id="homeMobileTitle">Promax Landscaping</h1>
-              </div>
-            </div>
-            <div class="alz-hm-body">
-              <div class="alz-hm-card-frame" id="homeMobileCardTrigger">
-                <img id="homeMobileCardImg" src="/src/assets/images/promax_front_card_clean_1798483661910.jpg" alt="Promax Landscaping Business Card" referrerpolicy="no-referrer" />
-              </div>
-              <div class="alz-hm-info">
-                <div class="alz-hm-owner" id="homeMobileOwner">Mario Miguel, <span>Owner</span></div>
-                <div class="alz-hm-rule"></div>
-                <div class="alz-hm-tagline" id="homeMobileTagline">Commercial / Residential &bull; Reasonable Rates</div>
+                <img class="alz-hd-tree" id="homeDesktopTree" src="/src/assets/images/promax_real_tree_cutout.png" alt="Lush green deciduous shade tree" referrerpolicy="no-referrer" />
               </div>
             </div>
           </div>
@@ -1606,6 +1802,34 @@
     </footer>
   </div>
 
+  <!-- IN-APP SERVICE AREA MAP MODAL (20-MILE RADIUS FROM ZIP 37923) -->
+  <div class="alz-area-modal" id="areaModal" role="dialog" aria-modal="true" aria-labelledby="areaModalTitle">
+    <div class="alz-area-dialog">
+      <div class="alz-area-hdr">
+        <span class="alz-area-title" id="areaModalTitle">Service Area &mdash; 20-Mile Radius (37923)</span>
+        <button type="button" class="alz-area-close" id="areaModalClose" aria-label="Close Area Map">&times;</button>
+      </div>
+      <div class="alz-area-map-wrap">
+        <iframe id="areaModalIframe" title="Promax Landscaping 20-Mile Service Area Map from 37923" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="alz-area-radius-overlay" aria-hidden="true">
+          <div class="alz-area-radius-ring">
+            <span class="alz-area-radius-dot"></span>
+          </div>
+        </div>
+        <div class="alz-area-radius-badge" id="areaModalBadge">20-Mile Radius &bull; ZIP 37923</div>
+      </div>
+      <div class="alz-area-ftr">
+        <span class="alz-area-zip-note" id="areaModalNote">Serving within 20 miles of Knoxville, TN 37923</span>
+        <a class="alz-area-ext" id="areaModalExtLink" href="https://www.google.com/maps/search/?api=1&query=Knoxville+TN+37923" target="_blank" rel="noopener noreferrer">
+          <span>Open in Google Maps</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =====================================================================
        CLIENT_CONFIG — SINGLE SOURCE OF TRUTH (PROMAX LANDSCAPING)
@@ -1627,13 +1851,15 @@
       email: '',
       websiteDisplay: 'www.mariolawncaretn.com',
       websiteUrl: 'https://www.mariolawncaretn.com',
-      locationUrl: 'https://www.google.com/maps/search/?api=1&query=Knoxville%2C+TN',
+      serviceAreaZip: '37923',
+      serviceAreaRadiusMiles: 20,
+      locationUrl: 'https://www.google.com/maps/search/?api=1&query=Knoxville+TN+37923',
       facebookUrl: '',
       directoryUrl: 'https://knoxvilleneighborhoodservices.com',
       tagline: 'Commercial / Residential \u2022 Reasonable Rates',
-      hoursLine: 'Mon\u2013Sat: 7:00 AM \u2013 6:00 PM',
+      hoursLine: 'Business Hours: Mon\u2013Sat 7:00 AM \u2013 6:00 PM',
       sundayLine: 'Commercial & Residential \u2022 Free Estimates',
-      quoteBadgeText: 'Commercial / Residential \u2022 Reasonable Rates \u2022 Knoxville, TN',
+      quoteBadgeText: 'Commercial / Residential \u2022 20-Mile Radius of 37923',
 
       homeGraphicDesktopUrl: '/src/assets/images/promax_front_card_clean_1798483661910.jpg',
       homeGraphicMobileHeroUrl: '/src/assets/images/promax_mulching_beds_1798483259868.jpg',
@@ -1704,6 +1930,9 @@
          1. iOS RUBBER-BAND & PINCH-ZOOM LOCK
          ------------------------------------------------------------------- */
       document.addEventListener('touchmove', function (e) {
+        if (document.documentElement.classList.contains('alz-ios')) {
+          return;
+        }
         if (e.target && e.target.closest && e.target.closest('.alz-gal-thumbs')) {
           return;
         }
@@ -1747,23 +1976,6 @@
 
       var homeDesktopPhone = document.getElementById('homeDesktopPhone');
       if (homeDesktopPhone) homeDesktopPhone.textContent = CLIENT_CONFIG.primaryPhone;
-
-      var homeMobileHeroImg = document.getElementById('homeMobileHeroImg');
-      if (homeMobileHeroImg) homeMobileHeroImg.src = CLIENT_CONFIG.homeGraphicMobileHeroUrl;
-
-      var homeMobileCardImg = document.getElementById('homeMobileCardImg');
-      if (homeMobileCardImg) homeMobileCardImg.src = CLIENT_CONFIG.homeGraphicDesktopUrl;
-
-      var homeMobileTitle = document.getElementById('homeMobileTitle');
-      if (homeMobileTitle) homeMobileTitle.textContent = CLIENT_CONFIG.businessName;
-
-      var homeMobileOwner = document.getElementById('homeMobileOwner');
-      if (homeMobileOwner) {
-        homeMobileOwner.innerHTML = CLIENT_CONFIG.ownerFull + ', <span>' + CLIENT_CONFIG.ownerTitle + '</span>';
-      }
-
-      var homeMobileTagline = document.getElementById('homeMobileTagline');
-      if (homeMobileTagline) homeMobileTagline.textContent = CLIENT_CONFIG.tagline;
 
       var stickyCallLink = document.getElementById('stickyCallLink');
       var stickyCallText = document.getElementById('stickyCallText');
@@ -1835,7 +2047,7 @@
 
           var note = document.createElement('div');
           note.className = 'alz-srv-note';
-          note.innerHTML = 'Serving <strong>' + CLIENT_CONFIG.city + '</strong> &amp; Surrounding Areas &bull; Tap any service photo to view Gallery';
+          note.innerHTML = 'Serving within <strong>' + CLIENT_CONFIG.serviceAreaRadiusMiles + ' miles of ' + CLIENT_CONFIG.serviceAreaZip + '</strong> (' + CLIENT_CONFIG.city + ') &bull; Tap any service photo to view Gallery';
           servicesBody.appendChild(note);
         }
       }
@@ -1874,14 +2086,54 @@
           });
         }
 
-        if (CLIENT_CONFIG.locationUrl) {
+        if (CLIENT_CONFIG.serviceAreaZip || CLIENT_CONFIG.locationUrl) {
           actionItems.push({
-            label: 'Location',
-            href: CLIENT_CONFIG.locationUrl,
+            label: 'Area',
+            href: CLIENT_CONFIG.locationUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CLIENT_CONFIG.serviceAreaZip)),
             external: true,
+            isArea: true,
             svg: '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>'
           });
         }
+
+        var areaModal = document.getElementById('areaModal');
+        var areaModalClose = document.getElementById('areaModalClose');
+        var areaModalIframe = document.getElementById('areaModalIframe');
+        var areaModalExtLink = document.getElementById('areaModalExtLink');
+        var areaModalTitle = document.getElementById('areaModalTitle');
+        var areaModalNote = document.getElementById('areaModalNote');
+        var areaModalBadge = document.getElementById('areaModalBadge');
+        var zipQuery = CLIENT_CONFIG.serviceAreaZip || '37923';
+        var radiusMiles = CLIENT_CONFIG.serviceAreaRadiusMiles || 20;
+
+        if (areaModalTitle) areaModalTitle.textContent = 'Service Area \u2014 ' + radiusMiles + '-Mile Radius (' + zipQuery + ')';
+        if (areaModalBadge) areaModalBadge.textContent = radiusMiles + '-Mile Radius \u2022 ZIP ' + zipQuery;
+        if (areaModalNote) areaModalNote.textContent = 'Serving within ' + radiusMiles + ' miles of ' + CLIENT_CONFIG.city + ' ' + zipQuery;
+        if (areaModalExtLink) areaModalExtLink.href = CLIENT_CONFIG.locationUrl;
+
+        function openAreaModal() {
+          if (!areaModal) return;
+          if (areaModalIframe && !areaModalIframe.src) {
+            areaModalIframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(zipQuery + ' Knoxville TN') + '&ll=35.9320,-84.0830&z=9&t=&ie=UTF8&iwloc=&output=embed';
+          }
+          areaModal.classList.add('is-open');
+        }
+
+        function closeAreaModal() {
+          if (areaModal) areaModal.classList.remove('is-open');
+        }
+
+        if (areaModalClose) {
+          areaModalClose.addEventListener('click', closeAreaModal);
+        }
+        if (areaModal) {
+          areaModal.addEventListener('click', function (e) {
+            if (e.target === areaModal) closeAreaModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeAreaModal();
+        });
 
         actionItems.forEach(function (item) {
           var a = document.createElement('a');
@@ -1890,6 +2142,12 @@
           if (item.external) {
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
+          }
+          if (item.isArea) {
+            a.addEventListener('click', function (e) {
+              e.preventDefault();
+              openAreaModal();
+            });
           }
           a.innerHTML =
             '<span class="alz-q-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' + item.svg + '</svg></span>' +
@@ -2124,6 +2382,7 @@
          7. PRELOAD ALL IMAGES FOR ZERO-DELAY PERFORMANCE
          ------------------------------------------------------------------- */
       var preloadList = [
+        '/src/assets/images/promax_real_tree_cutout.png',
         CLIENT_CONFIG.homeGraphicDesktopUrl,
         CLIENT_CONFIG.homeGraphicMobileHeroUrl,
         CLIENT_CONFIG.servicesGraphicUrl
@@ -2145,14 +2404,51 @@
         }
       });
       /* -------------------------------------------------------------------
-         8. ANDROID HEADER AUTO-FIT CHECK (NEVER CLIP HEADER TITLES)
+         8. TITLE AUTO-FIT GUARD (HOME ARCHED SVG + BACK TOPBAND HEADERS)
          ------------------------------------------------------------------- */
+      function fitArcLine(pathId, textId, textPathId, minX, maxX, ratio, minSize) {
+        var arcPath = document.getElementById(pathId);
+        var arcText = document.getElementById(textId);
+        var arcTextPath = document.getElementById(textPathId);
+        if (!arcPath || !arcText || !arcTextPath) return;
+        arcText.style.fontSize = '';
+        try {
+          var pathLen = arcPath.getTotalLength();
+          var maxTextLen = pathLen * ratio;
+          var size = parseFloat(window.getComputedStyle(arcText).fontSize) || 86;
+          var guard = 0;
+          while (guard < 28 && size > minSize) {
+            var textLen = arcTextPath.getComputedTextLength() || arcText.getComputedTextLength() || 0;
+            var bbox = arcText.getBBox();
+            var fitsPath = !textLen || textLen <= maxTextLen;
+            var fitsBox = !bbox || !bbox.width || (bbox.x >= minX && (bbox.x + bbox.width) <= maxX);
+            if (fitsPath && fitsBox) break;
+            size -= 2;
+            arcText.style.fontSize = size + 'px';
+            guard++;
+          }
+        } catch (e) {}
+      }
+
+      function fitHomeArcTitle() {
+        fitArcLine('promaxTitleArc', 'homeArcText', 'homeDesktopTitle', 24, 1156, 0.88, 48);
+        fitArcLine('promaxTitleArcL1', 'homeArcTextL1', 'homeStackLine1', 24, 976, 0.90, 72);
+        fitArcLine('promaxTitleArcL2', 'homeArcTextL2', 'homeStackLine2', 20, 980, 0.92, 64);
+      }
+
       function fitTopbandTitles() {
         var titles = document.querySelectorAll('.alz-topband-title');
         titles.forEach(function (el) {
           el.style.fontSize = '';
+          var parent = el.parentElement;
+          var maxW = el.clientWidth;
+          if (parent) {
+            var ps = window.getComputedStyle(parent);
+            var innerW = parent.clientWidth - parseFloat(ps.paddingLeft || 0) - parseFloat(ps.paddingRight || 0) - 4;
+            if (innerW > 0) maxW = innerW;
+          }
           var guard = 0;
-          while (el.scrollWidth > el.clientWidth + 1 && guard < 18) {
+          while (maxW > 0 && el.scrollWidth > maxW && guard < 24) {
             var cs = parseFloat(window.getComputedStyle(el).fontSize);
             if (!cs || cs <= 14) break;
             el.style.fontSize = (cs - 1) + 'px';
@@ -2161,13 +2457,23 @@
         });
       }
 
-      fitTopbandTitles();
-      window.addEventListener('resize', fitTopbandTitles, { passive: true });
+      function fitAllTitles() {
+        fitHomeArcTitle();
+        fitTopbandTitles();
+      }
+
+      fitAllTitles();
+      window.addEventListener('load', fitAllTitles, { passive: true });
+      window.addEventListener('resize', fitAllTitles, { passive: true });
       window.addEventListener('orientationchange', function () {
-        setTimeout(fitTopbandTitles, 120);
+        setTimeout(fitAllTitles, 120);
+        setTimeout(fitAllTitles, 320);
       }, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', fitAllTitles, { passive: true });
+      }
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(fitTopbandTitles);
+        document.fonts.ready.then(fitAllTitles);
       }
     })();
   </script>
