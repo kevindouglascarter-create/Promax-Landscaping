@@ -154,8 +154,10 @@
       height: 100%;
       height: 100dvh;
       height: var(--app-h, 100dvh);
+      max-height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
+      overscroll-behavior-y: none;
       touch-action: none;
       -webkit-text-size-adjust: 100%;
       background: #000000;
@@ -177,6 +179,7 @@
       position: static;
       inset: auto;
       height: auto;
+      max-height: none;
       overflow-x: clip;
       overflow-y: visible;
       overscroll-behavior-x: none;
@@ -188,6 +191,7 @@
       position: static;
       inset: auto;
       height: auto;
+      max-height: none;
       min-height: calc(100lvh + 40px);
       overflow-x: clip;
       overflow-y: visible;
@@ -204,6 +208,7 @@
       inset: auto;
       width: 100%;
       height: 100dvh;
+      max-height: 100dvh;
       overflow: hidden;
       touch-action: pan-y;
     }
@@ -442,6 +447,8 @@
 
     .alz-hd-inner {
       width: 100%;
+      height: 100%;
+      max-height: 100%;
       max-width: calc(1140 * var(--px));
       display: flex;
       align-items: center;
@@ -612,8 +619,14 @@
     }
 
     html.alz-m .alz-services-body {
-      padding: calc(12 * var(--px)) calc(14 * var(--px));
+      padding: calc(10 * var(--px)) calc(12 * var(--px));
       justify-content: space-between;
+      gap: calc(7 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-services-body {
+      padding: calc(8 * var(--px)) calc(10 * var(--px));
+      gap: calc(5 * var(--px));
     }
 
     .alz-services-body.is-graphic {
@@ -642,7 +655,11 @@
     }
 
     html.alz-m .alz-srv-title {
-      font-size: calc(23 * var(--px));
+      font-size: calc(22 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-title {
+      font-size: calc(19.5 * var(--px));
     }
 
     .alz-srv-sub {
@@ -656,8 +673,8 @@
     }
 
     html.alz-m .alz-srv-sub {
-      font-size: calc(11 * var(--px));
-      margin-top: calc(3 * var(--px));
+      font-size: calc(10.5 * var(--px));
+      margin-top: calc(2.5 * var(--px));
     }
 
     /* Centered bullet list of all card services */
@@ -673,8 +690,12 @@
     }
 
     html.alz-m .alz-srv-bullets {
-      gap: calc(5 * var(--px)) calc(10 * var(--px));
+      gap: calc(4.5 * var(--px)) calc(9 * var(--px));
       max-width: 100%;
+    }
+
+    html.alz-ph .alz-srv-bullets {
+      display: none;
     }
 
     .alz-srv-bullets li {
@@ -689,8 +710,8 @@
     }
 
     html.alz-m .alz-srv-bullets li {
-      font-size: calc(11.8 * var(--px));
-      gap: calc(5 * var(--px));
+      font-size: calc(11.5 * var(--px));
+      gap: calc(4.5 * var(--px));
     }
 
     .alz-srv-bullets li::before {
@@ -702,19 +723,34 @@
       flex: 0 0 auto;
     }
 
-    /* 4-across desktop / 2x2 mobile labeled photo cards */
+    /* 4-across desktop / 2x2 mobile flex-fitted labeled photo cards (never cropped) */
     .alz-srv-grid {
       width: 100%;
       max-width: calc(1220 * var(--px));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: calc(16 * var(--px));
-      flex: 0 0 auto;
+      flex: 0 1 auto;
+      min-height: 0;
     }
 
     html.alz-m .alz-srv-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: calc(10 * var(--px));
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-width: calc(360 * var(--px));
+      max-height: calc(270 * var(--px));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: calc(8 * var(--px));
+    }
+
+    html.alz-ph .alz-srv-grid {
+      max-height: calc(360 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-grid {
+      gap: calc(8 * var(--px));
     }
 
     .alz-srv-card {
@@ -728,7 +764,10 @@
     }
 
     html.alz-m .alz-srv-card {
-      aspect-ratio: 16 / 11;
+      aspect-ratio: auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
       border-radius: calc(8 * var(--px));
     }
 
@@ -736,6 +775,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 45%;
       display: block;
     }
 
@@ -756,8 +796,13 @@
     }
 
     html.alz-m .alz-srv-card-cap {
-      font-size: calc(11.5 * var(--px));
-      padding: calc(14 * var(--px)) calc(6 * var(--px)) calc(5 * var(--px));
+      font-size: calc(11 * var(--px));
+      padding: calc(12 * var(--px)) calc(6 * var(--px)) calc(4.5 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-card-cap {
+      font-size: calc(10.5 * var(--px));
+      padding: calc(10 * var(--px)) calc(5 * var(--px)) calc(4 * var(--px));
     }
 
     .alz-srv-note {
@@ -766,10 +811,15 @@
       color: rgba(255, 255, 255, 0.86);
       text-align: center;
       flex: 0 0 auto;
+      line-height: 1.25;
     }
 
     html.alz-m .alz-srv-note {
-      font-size: calc(11.5 * var(--px));
+      font-size: calc(11 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-note {
+      font-size: calc(10.5 * var(--px));
     }
 
     .alz-srv-note strong {
@@ -901,7 +951,7 @@
     html.alz-m .alz-gal-caption {
       left: calc(12 * var(--px));
       right: calc(12 * var(--px));
-      bottom: calc(72 * var(--px));
+      bottom: calc(64 * var(--px));
       font-size: calc(13.5 * var(--px));
     }
 
@@ -916,6 +966,11 @@
       justify-content: center;
       padding: 0 calc(12 * var(--px));
       pointer-events: none;
+    }
+
+    html.alz-m .alz-gal-dock-wrap {
+      bottom: calc(10 * var(--px));
+      padding: 0 calc(8 * var(--px));
     }
 
     .alz-gal-thumbs {
@@ -937,6 +992,11 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
+    html.alz-m .alz-gal-thumbs {
+      gap: calc(5 * var(--px));
+      padding: calc(5 * var(--px)) calc(7 * var(--px));
+    }
+
     .alz-gal-thumbs::-webkit-scrollbar {
       display: none;
     }
@@ -956,8 +1016,8 @@
     }
 
     html.alz-m .alz-gal-thumb {
-      width: calc(52 * var(--px));
-      height: calc(38 * var(--px));
+      width: calc(46 * var(--px));
+      height: calc(34 * var(--px));
     }
 
     .alz-gal-thumb.is-active {
@@ -990,13 +1050,21 @@
       justify-content: center;
       padding: calc(18 * var(--px)) calc(32 * var(--px));
       text-align: center;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       background: radial-gradient(circle at 50% 15%, rgba(42, 128, 56, 0.26) 0%, rgba(13, 33, 18, 0) 68%), var(--back);
       gap: calc(16 * var(--px));
     }
 
     html.alz-m .alz-quote-body {
-      padding: calc(16 * var(--px)) calc(18 * var(--px));
+      padding: calc(14 * var(--px)) calc(12 * var(--px));
       gap: calc(14 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-quote-body {
+      padding: calc(12 * var(--px)) calc(10 * var(--px));
+      gap: calc(12 * var(--px));
     }
 
     .alz-q-title {
@@ -1100,37 +1168,67 @@
     }
 
     .alz-q-hours {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: calc(4 * var(--px));
+      align-items: center;
+      gap: calc(5 * var(--px));
       font-family: 'Roboto', sans-serif;
+      font-weight: 600;
       font-size: calc(16 * var(--px));
+      line-height: 1.25;
+      color: #FFFFFF;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    #quoteHoursLine {
+      white-space: nowrap;
+      font-weight: 600;
       color: #FFFFFF;
     }
 
     html.alz-m .alz-q-hours {
       font-size: calc(13.5 * var(--px));
+      gap: calc(4 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-q-hours {
+      font-size: clamp(11.5px, 3.55vw, 14px);
+      gap: 4px;
     }
 
     .alz-q-hours .alz-q-sunday {
+      font-weight: 400;
       color: rgba(255, 255, 255, 0.78);
       font-size: calc(14 * var(--px));
+      white-space: nowrap;
     }
 
     html.alz-m .alz-q-hours .alz-q-sunday {
       font-size: calc(12 * var(--px));
     }
 
+    html.alz-ph:not(.alz-ios) .alz-q-hours .alz-q-sunday {
+      font-size: clamp(10.5px, 3.15vw, 12.5px);
+    }
+
     .alz-q-divider {
       width: calc(220 * var(--px));
       height: calc(2 * var(--px));
       background: var(--acc);
-      opacity: 0.85;
+      opacity: 0.9;
       border-radius: 2px;
+      flex: 0 0 auto;
     }
 
     html.alz-m .alz-q-divider {
       width: calc(170 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-q-divider {
+      width: min(176px, 48vw);
+      height: 2px;
     }
 
     .alz-q-creds {
@@ -1139,10 +1237,17 @@
       font-size: calc(15 * var(--px));
       color: var(--acc);
       letter-spacing: 0.03em;
+      white-space: nowrap;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     html.alz-m .alz-q-creds {
       font-size: calc(12.5 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-q-creds {
+      font-size: clamp(10.5px, 3.1vw, 12.5px);
     }
 
     .alz-q-web-line {
@@ -1555,30 +1660,6 @@
       box-shadow: 0 0 0 4px rgba(142, 224, 52, 0.32);
     }
 
-    .alz-area-radius-badge {
-      position: absolute;
-      top: calc(10 * var(--px));
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(10, 20, 12, 0.88);
-      color: #8ee034;
-      border: 1px solid rgba(142, 224, 52, 0.55);
-      border-radius: 999px;
-      padding: calc(4 * var(--px)) calc(12 * var(--px));
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: calc(12 * var(--px));
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    html.alz-m .alz-area-radius-badge {
-      font-size: calc(11 * var(--px));
-      padding: calc(3.5 * var(--px)) calc(10 * var(--px));
-    }
-
     .alz-area-ftr {
       padding: calc(12 * var(--px)) calc(16 * var(--px));
       background: #0d1910;
@@ -1816,7 +1897,6 @@
             <span class="alz-area-radius-dot"></span>
           </div>
         </div>
-        <div class="alz-area-radius-badge" id="areaModalBadge">20-Mile Radius &bull; ZIP 37923</div>
       </div>
       <div class="alz-area-ftr">
         <span class="alz-area-zip-note" id="areaModalNote">Serving within 20 miles of Knoxville, TN 37923</span>
@@ -1927,16 +2007,31 @@
       'use strict';
 
       /* -------------------------------------------------------------------
-         1. iOS RUBBER-BAND & PINCH-ZOOM LOCK
+         1. ANDROID / DESKTOP SCROLL LOCK & PINCH-ZOOM LOCK (iOS SWIPE-TO-SHRINK INTACT)
          ------------------------------------------------------------------- */
       document.addEventListener('touchmove', function (e) {
         if (document.documentElement.classList.contains('alz-ios')) {
           return;
         }
         if (e.target && e.target.closest && e.target.closest('.alz-gal-thumbs')) {
-          return;
+          var thumbs = e.target.closest('.alz-gal-thumbs');
+          if (thumbs && thumbs.scrollWidth > thumbs.clientWidth + 2) {
+            return;
+          }
         }
         e.preventDefault();
+      }, { passive: false });
+
+      window.addEventListener('scroll', function () {
+        if (!document.documentElement.classList.contains('alz-ios') && (window.scrollX !== 0 || window.scrollY !== 0)) {
+          window.scrollTo(0, 0);
+        }
+      }, { passive: true });
+
+      document.addEventListener('wheel', function (e) {
+        if (!document.documentElement.classList.contains('alz-ios')) {
+          e.preventDefault();
+        }
       }, { passive: false });
 
       ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evt) {
@@ -2102,12 +2197,10 @@
         var areaModalExtLink = document.getElementById('areaModalExtLink');
         var areaModalTitle = document.getElementById('areaModalTitle');
         var areaModalNote = document.getElementById('areaModalNote');
-        var areaModalBadge = document.getElementById('areaModalBadge');
         var zipQuery = CLIENT_CONFIG.serviceAreaZip || '37923';
         var radiusMiles = CLIENT_CONFIG.serviceAreaRadiusMiles || 20;
 
         if (areaModalTitle) areaModalTitle.textContent = 'Service Area \u2014 ' + radiusMiles + '-Mile Radius (' + zipQuery + ')';
-        if (areaModalBadge) areaModalBadge.textContent = radiusMiles + '-Mile Radius \u2022 ZIP ' + zipQuery;
         if (areaModalNote) areaModalNote.textContent = 'Serving within ' + radiusMiles + ' miles of ' + CLIENT_CONFIG.city + ' ' + zipQuery;
         if (areaModalExtLink) areaModalExtLink.href = CLIENT_CONFIG.locationUrl;
 
@@ -2457,9 +2550,30 @@
         });
       }
 
+      function fitQuoteLines() {
+        var qBody = document.querySelector('.alz-quote-body');
+        if (!qBody) return;
+        var qs = window.getComputedStyle(qBody);
+        var maxW = qBody.clientWidth - parseFloat(qs.paddingLeft || 0) - parseFloat(qs.paddingRight || 0) - 8;
+        if (!maxW || maxW <= 0) return;
+        ['quoteHoursLine', 'quoteSundayLine', 'quoteBadgeText'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.style.fontSize = '';
+          var guard = 0;
+          while (el.scrollWidth > maxW && guard < 24) {
+            var cs = parseFloat(window.getComputedStyle(el).fontSize);
+            if (!cs || cs <= 9.5) break;
+            el.style.fontSize = (cs - 0.5) + 'px';
+            guard++;
+          }
+        });
+      }
+
       function fitAllTitles() {
         fitHomeArcTitle();
         fitTopbandTitles();
+        fitQuoteLines();
       }
 
       fitAllTitles();
