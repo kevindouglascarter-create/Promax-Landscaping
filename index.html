@@ -14,11 +14,11 @@
   <meta property="og:description" content="Commercial &amp; residential lawn care and landscaping in Knoxville, TN. Mowing, mulching, bush trimming, tree cutting, sod installation, fire pits, river rock &amp; more. Call (865) 236-6890." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.mariolawncaretn.com" />
-  <meta property="og:image" content="/src/assets/images/promax_front_card_clean_1798483661910.jpg" />
+  <meta property="og:image" content="/src/assets/images/promax_home_hero_desktop.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Promax Landscaping | Knoxville, TN" />
   <meta name="twitter:description" content="Call or text Mario Miguel at (865) 236-6890 for a free landscaping or lawn care quote in Knoxville, TN." />
-  <meta name="twitter:image" content="/src/assets/images/promax_front_card_clean_1798483661910.jpg" />
+  <meta name="twitter:image" content="/src/assets/images/promax_home_hero_desktop.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183d1e'/%3E%3Ccircle cx='32' cy='25' r='13' fill='%238ee034'/%3E%3Ccircle cx='22' cy='29' r='9' fill='%2372c622'/%3E%3Ccircle cx='42' cy='29' r='9' fill='%2372c622'/%3E%3Ccircle cx='32' cy='18' r='9' fill='%23a6f04d'/%3E%3Cpath d='M29 36h6l2 18H27z' fill='%239b5a2c'/%3E%3C/svg%3E" />
 
@@ -119,15 +119,15 @@
 
   <style>
     :root {
-      /* Auto-extracted & coordinated from Promax Landscaping Front & Back Business Card */
-      --green: #1b6b2e;
-      --topband: #000000;
-      --header-bg: #000000;
+      /* Coordinated deep forest & emerald palette matching Promax Landscaping homepage */
+      --green: #115b27;
+      --topband: #115b27;
+      --header-bg: #115b27;
       --header-fg: #FFFFFF;
-      --back: #0d2112;
-      --action: #227a34;
-      --acc: #8ee034;
-      --nav-gold: #8ee034;
+      --back: #062010;
+      --action: #1a7a38;
+      --acc: #46c96e;
+      --nav-gold: #46c96e;
 
       /* Exact proportional scaling: Desktop / Landscape 1366x768 */
       --px: min(calc(100vw / 1366), calc(100dvh / 768));
@@ -269,14 +269,14 @@
     .alz-topband {
       flex: 0 0 auto;
       width: 100%;
-      background: var(--topband, #000000);
+      background: var(--green);
       color: #FFFFFF;
       padding: calc(12 * var(--px)) calc(20 * var(--px));
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      border-bottom: 1px solid #333634;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       z-index: 5;
       overflow: hidden;
     }
@@ -310,12 +310,14 @@
     }
 
     /* ===================================================================
-       SCREEN 1: HOME (FRONT FACE)
-       Desktop: Full-bleed Front Business Card (object-fit: fill)
-       Mobile Portrait: Crisp portrait hero so landscape artwork never stretches
+       SCREEN 1: HOME (FRONT FACE — ALL DEVICES)
+       Desktop / Landscape: Full-bleed 16:9 widescreen estate hero image
+       with seamless dark-green fade & PROMAX / — LANDSCAPING — wordmark.
+       Portrait Mobile / Tablet: Portrait estate hero fading into deep
+       forest green with crisp HTML wordmark, owner bar, and SVG seal.
        =================================================================== */
     .alz-home-panel {
-      background: #142a18;
+      background: #012814;
     }
 
     .alz-home-desktop {
@@ -325,277 +327,303 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      background: #18361c;
+      background: #012814;
       cursor: pointer;
     }
 
     .alz-hd-top {
       position: relative;
-      flex: 0 0 66%;
+      flex: 1 1 0;
+      min-height: 0;
       width: 100%;
       overflow: hidden;
-      background: #234d28;
+      background: #012814;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
     }
 
-    .alz-hd-top img {
+    .alz-hd-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .alz-hd-img-desktop {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 2%;
+      object-position: 50% 100%;
       display: block;
     }
 
-    .alz-hd-top::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(12, 28, 15, 0.2) 0%, rgba(12, 28, 15, 0) 40%);
-      pointer-events: none;
+    .alz-hd-img-mobile {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 24%;
     }
 
-    .alz-hd-arc-wrap {
+    /* Bottom fade & HTML wordmark used on Portrait Mobile/Tablet (Desktop 16:9 artwork already integrates them seamlessly) */
+    .alz-hd-fade {
+      display: none;
       position: absolute;
-      top: calc(-14 * var(--px));
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(1, 40, 20, 0) 56%,
+        rgba(1, 40, 20, 0.65) 78%,
+        #012814 94%,
+        #012814 100%
+      );
       pointer-events: none;
       z-index: 2;
     }
 
-    .alz-hd-arc-svg {
-      width: calc(1300 * var(--px));
-      max-width: 98%;
-      height: auto;
-      aspect-ratio: 1180 / 210;
-      display: block;
-      overflow: visible;
-      filter: drop-shadow(0 calc(5 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.52));
-    }
-
-    .alz-hd-arc-svg-stack {
+    .alz-hd-brand {
       display: none;
-      width: calc(700 * var(--px));
-      max-width: 86%;
-      height: auto;
-      aspect-ratio: 1000 / 296;
-      overflow: visible;
-      filter: drop-shadow(0 calc(5 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.54));
-    }
-
-    .alz-hd-arc-text {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 86px;
-      fill: #FFFFFF;
-      stroke: #142c17;
-      stroke-width: 15px;
-      stroke-linejoin: round;
-      paint-order: stroke fill;
-    }
-
-    .alz-hd-arc-text-l1 {
-      font-size: 138px;
-      stroke-width: 18px;
-    }
-
-    .alz-hd-arc-text-l2 {
-      font-size: 124px;
-      stroke-width: 17px;
-    }
-
-    /* Mobile & Tablet (portrait & landscape): center enlarged 2-line title inside the hero image */
-    html.alz-m .alz-hd-arc-wrap,
-    html.alz-tab .alz-hd-arc-wrap {
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0 calc(8 * var(--px));
+      text-align: center;
+      padding: 0 calc(20 * var(--px)) calc(15 * var(--px));
+      pointer-events: none;
     }
 
-    html.alz-m .alz-hd-arc-svg-wide,
-    html.alz-tab .alz-hd-arc-svg-wide {
-      display: none;
+    .alz-hd-wordmark {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: calc(44 * var(--px));
+      line-height: 1.02;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 calc(3 * var(--px)) calc(16 * var(--px)) rgba(0, 0, 0, 0.52);
+      white-space: nowrap;
     }
 
-    html.alz-m .alz-hd-arc-svg-stack,
-    html.alz-tab .alz-hd-arc-svg-stack {
-      display: block;
+    .alz-hd-subline {
+      margin-top: calc(5 * var(--px));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(9 * var(--px));
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: calc(14 * var(--px));
+      line-height: 1.1;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      text-transform: uppercase;
+      color: #46c96e;
+      white-space: nowrap;
     }
 
-    /* Landscape Tablet: bold 2-line title centered in hero image */
-    html.alz-tab:not(.alz-m) .alz-hd-arc-svg-stack {
-      width: calc(740 * var(--px));
-      max-width: 84%;
+    .alz-hd-subline-rule {
+      display: inline-block;
+      width: calc(28 * var(--px));
+      height: calc(1.5 * var(--px));
+      border-radius: 999px;
+      background: #46c96e;
+      opacity: 0.85;
+      flex: 0 0 auto;
     }
 
     .alz-hd-bottom {
-      flex: 1 1 0;
-      min-height: 0;
+      position: relative;
+      flex: 0 0 auto;
       width: 100%;
-      background: linear-gradient(180deg, #1b3a1f 0%, #152e19 100%);
-      border-top: calc(2 * var(--px)) solid rgba(142, 224, 52, 0.28);
+      background: #012814;
+      border-top: 1px solid rgba(70, 201, 110, 0.34);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(8 * var(--px)) calc(52 * var(--px));
+      padding: calc(13 * var(--px)) calc(48 * var(--px));
+      overflow: visible;
+      z-index: 5;
     }
 
     .alz-hd-inner {
       width: 100%;
-      height: 100%;
-      max-height: 100%;
-      max-width: calc(1140 * var(--px));
+      max-width: calc(960 * var(--px));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: calc(36 * var(--px));
+      gap: calc(24 * var(--px));
     }
 
     .alz-hd-left {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: calc(8 * var(--px));
+      gap: calc(4 * var(--px));
       min-width: 0;
     }
 
     .alz-hd-owner {
       font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: calc(41 * var(--px));
-      line-height: 1.05;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .alz-hd-owner span {
       font-weight: 700;
-      font-size: calc(30 * var(--px));
-      color: #f0f7ec;
-    }
-
-    .alz-hd-rule {
-      width: calc(500 * var(--px));
-      max-width: 100%;
-      height: calc(4 * var(--px));
-      background: #8be02f;
-      border-radius: 999px;
+      font-size: calc(24 * var(--px));
+      line-height: 1.15;
+      color: #FFFFFF;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
     }
 
     .alz-hd-phone {
       font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: calc(47 * var(--px));
-      line-height: 1.05;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
+      font-weight: 500;
+      font-size: calc(19.5 * var(--px));
+      line-height: 1.18;
+      color: #cfe3d5;
+      letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
-    .alz-hd-ph-lbl {
-      color: #8be02f;
-      margin-right: calc(8 * var(--px));
-    }
-
-    .alz-hd-tree {
-      height: calc(152 * var(--px));
-      max-height: 100%;
-      width: auto;
+    .alz-hd-seal {
+      position: relative;
+      width: calc(124 * var(--px));
+      height: calc(124 * var(--px));
+      margin-top: calc(-48 * var(--px));
+      margin-bottom: calc(-4 * var(--px));
       flex: 0 0 auto;
       display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 calc(4 * var(--px)) calc(10 * var(--px)) rgba(0, 0, 0, 0.38));
+      z-index: 6;
+      filter: drop-shadow(0 calc(6 * var(--px)) calc(14 * var(--px)) rgba(0, 0, 0, 0.55));
     }
 
-    /* Portrait Mobile & Portrait Tablet: match Desktop Home layout proportionally */
-    html.alz-m .alz-hd-top {
-      flex: 0 0 65%;
+    /* Portrait Mobile & Portrait Tablet: use portrait estate hero + crisp HTML wordmark */
+    html.alz-m .alz-hd-photo-wrap {
+      inset: auto;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: min(84%, 98vw);
     }
 
-    html.alz-m .alz-hd-top img {
-      object-position: 50% 6%;
+    html.alz-m .alz-hd-img-desktop {
+      display: none;
     }
 
-    html.alz-m .alz-hd-arc-svg-stack {
-      width: 96%;
-      max-width: 96%;
+    html.alz-m .alz-hd-img-mobile {
+      display: block;
+    }
+
+    html.alz-m .alz-hd-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(1, 40, 20, 0) 48%,
+        rgba(1, 40, 20, 0.36) 68%,
+        rgba(1, 40, 20, 0.86) 87%,
+        #012814 100%
+      );
+      pointer-events: none;
+    }
+
+    html.alz-m .alz-hd-fade {
+      display: block;
+    }
+
+    html.alz-m .alz-hd-brand {
+      display: flex;
+      padding: 0 calc(16 * var(--px)) calc(28 * var(--px));
     }
 
     html.alz-m .alz-hd-bottom {
-      padding: calc(12 * var(--px)) calc(14 * var(--px));
+      padding: calc(13 * var(--px)) calc(16 * var(--px));
     }
 
     html.alz-m .alz-hd-inner {
-      max-width: calc(440 * var(--px));
+      max-width: 100%;
       gap: calc(10 * var(--px));
     }
 
     html.alz-m .alz-hd-left {
-      gap: calc(7 * var(--px));
-      flex: 1 1 auto;
+      gap: calc(3 * var(--px));
     }
 
     html.alz-m .alz-hd-owner {
-      font-size: calc(20.5 * var(--px));
-    }
-
-    html.alz-m .alz-hd-owner span {
-      font-size: calc(15 * var(--px));
-    }
-
-    html.alz-m .alz-hd-rule {
-      width: calc(210 * var(--px));
-      height: calc(3 * var(--px));
+      font-size: calc(18.5 * var(--px));
     }
 
     html.alz-m .alz-hd-phone {
-      font-size: calc(21 * var(--px));
+      font-size: calc(15.5 * var(--px));
     }
 
-    html.alz-m .alz-hd-ph-lbl {
-      margin-right: calc(4 * var(--px));
+    html.alz-m .alz-hd-seal {
+      width: calc(88 * var(--px));
+      height: calc(88 * var(--px));
+      margin-top: calc(-22 * var(--px));
+      margin-bottom: calc(-4 * var(--px));
     }
 
-    html.alz-m .alz-hd-tree {
-      height: calc(102 * var(--px));
+    /* Android compact phones: crisp non-cropped spacing */
+    html.alz-ph:not(.alz-ios) .alz-hd-brand {
+      padding: 0 calc(14 * var(--px)) calc(24 * var(--px));
     }
 
-    /* Portrait Tablet (iPad): generous framing inside wide portrait viewport */
-    html.alz-m.alz-tab .alz-hd-arc-svg-stack {
-      width: 88%;
-      max-width: 88%;
+    html.alz-ph:not(.alz-ios) .alz-hd-bottom {
+      padding: calc(11 * var(--px)) calc(14 * var(--px));
     }
 
-    html.alz-m.alz-tab .alz-hd-inner {
-      max-width: calc(520 * var(--px));
-      gap: calc(20 * var(--px));
+    html.alz-ph:not(.alz-ios) .alz-hd-seal {
+      width: calc(84 * var(--px));
+      height: calc(84 * var(--px));
+      margin-top: calc(-20 * var(--px));
+      margin-bottom: calc(-3 * var(--px));
+    }
+
+    /* Portrait Tablet (iPad): fill entire hero space with generous scale inside portrait frame */
+    html.alz-m.alz-tab .alz-hd-photo-wrap {
+      height: 100%;
+    }
+
+    html.alz-m.alz-tab .alz-hd-brand {
+      padding: 0 calc(20 * var(--px)) calc(34 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-hd-wordmark {
+      font-size: calc(52 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-hd-subline {
+      font-size: calc(16.5 * var(--px));
+      gap: calc(11 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-hd-subline-rule {
+      width: calc(38 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-hd-bottom {
+      padding: calc(15 * var(--px)) calc(28 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-owner {
-      font-size: calc(25 * var(--px));
-    }
-
-    html.alz-m.alz-tab .alz-hd-owner span {
-      font-size: calc(18 * var(--px));
-    }
-
-    html.alz-m.alz-tab .alz-hd-rule {
-      width: calc(280 * var(--px));
-      height: calc(3.5 * var(--px));
+      font-size: calc(22 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-phone {
-      font-size: calc(27 * var(--px));
+      font-size: calc(18.5 * var(--px));
     }
 
-    html.alz-m.alz-tab .alz-hd-tree {
-      height: calc(122 * var(--px));
+    html.alz-m.alz-tab .alz-hd-seal {
+      width: calc(108 * var(--px));
+      height: calc(108 * var(--px));
+      margin-top: calc(-34 * var(--px));
+      margin-bottom: calc(-4 * var(--px));
     }
 
     /* ===================================================================
@@ -772,6 +800,26 @@
       gap: calc(7 * var(--px));
     }
 
+    /* Tablet (Portrait & Landscape): let service photos fill the entire available space */
+    html.alz-m.alz-tab .alz-srv-grid {
+      max-width: 100%;
+      max-height: 100%;
+      gap: calc(12 * var(--px));
+    }
+
+    html.alz-tab:not(.alz-m) .alz-srv-grid {
+      flex: 1 1 0;
+      min-height: 0;
+      max-width: 100%;
+      max-height: calc(250 * var(--px));
+      gap: calc(14 * var(--px));
+    }
+
+    html.alz-tab:not(.alz-m) .alz-srv-card {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
     .alz-srv-card {
       position: relative;
       border-radius: calc(10 * var(--px));
@@ -879,9 +927,9 @@
       width: 124%;
       height: 124%;
       object-fit: cover;
-      filter: blur(24px) brightness(0.42);
+      filter: blur(26px) brightness(0.42);
       transform: scale(1.06);
-      display: none;
+      display: block;
     }
 
     .alz-gal-main-img {
@@ -890,6 +938,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 50%;
       display: block;
     }
 
@@ -970,7 +1019,7 @@
     html.alz-m .alz-gal-caption {
       left: calc(12 * var(--px));
       right: calc(12 * var(--px));
-      bottom: calc(64 * var(--px));
+      bottom: calc(74 * var(--px));
       font-size: calc(13.5 * var(--px));
     }
 
@@ -1012,8 +1061,8 @@
     }
 
     html.alz-m .alz-gal-thumbs {
-      gap: calc(5 * var(--px));
-      padding: calc(5 * var(--px)) calc(7 * var(--px));
+      gap: calc(6 * var(--px));
+      padding: calc(5 * var(--px)) calc(8 * var(--px));
     }
 
     .alz-gal-thumbs::-webkit-scrollbar {
@@ -1022,8 +1071,8 @@
 
     .alz-gal-thumb {
       flex: 0 0 auto;
-      width: calc(64 * var(--px));
-      height: calc(44 * var(--px));
+      width: calc(72 * var(--px));
+      height: calc(40 * var(--px));
       border-radius: calc(6 * var(--px));
       overflow: hidden;
       border: calc(2 * var(--px)) solid rgba(255, 255, 255, 0.25);
@@ -1035,8 +1084,8 @@
     }
 
     html.alz-m .alz-gal-thumb {
-      width: calc(46 * var(--px));
-      height: calc(34 * var(--px));
+      width: calc(36 * var(--px));
+      height: calc(45 * var(--px));
     }
 
     .alz-gal-thumb.is-active {
@@ -1673,9 +1722,9 @@
       max-height: 88%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: rgba(34, 122, 52, 0.22);
-      border: 2.5px dashed #8ee034;
-      box-shadow: inset 0 0 24px rgba(142, 224, 52, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.35);
+      background: rgba(26, 122, 56, 0.22);
+      border: 2.5px dashed var(--acc);
+      box-shadow: inset 0 0 24px rgba(70, 201, 110, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1685,9 +1734,9 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #8ee034;
+      background: var(--acc);
       border: 2px solid #0a140c;
-      box-shadow: 0 0 0 4px rgba(142, 224, 52, 0.32);
+      box-shadow: 0 0 0 4px rgba(70, 201, 110, 0.32);
     }
 
     .alz-area-ftr {
@@ -1745,41 +1794,52 @@
 
         <!-- PANEL 0: HOME (FRONT FACE) -->
         <section class="alz-panel alz-home-panel is-active" id="panelHome" aria-label="Home — Business Card Front">
-          <!-- Desktop / Landscape: Crisp, distortion-free Front Business Card composition -->
           <div class="alz-home-desktop" id="homeDesktopTrigger" title="Tap to view Services">
             <div class="alz-hd-top">
-              <img id="homeDesktopImg" src="/src/assets/images/promax_striped_lawn_1798483524609.jpg" alt="Promax Landscaping freshly striped lawn and estate care in Knoxville, TN" referrerpolicy="no-referrer" />
-              <div class="alz-hd-arc-wrap" aria-hidden="false">
-                <svg class="alz-hd-arc-svg alz-hd-arc-svg-wide" id="homeArcSvg" viewBox="0 0 1180 210" role="img" aria-label="Promax Landscaping">
-                  <defs>
-                    <path id="promaxTitleArc" d="M 32 184 Q 590 36 1148 184" fill="none" />
-                  </defs>
-                  <text class="alz-hd-arc-text" id="homeArcText">
-                    <textPath href="#promaxTitleArc" startOffset="50%" text-anchor="middle" id="homeDesktopTitle">Promax Landscaping</textPath>
-                  </text>
-                </svg>
-                <svg class="alz-hd-arc-svg alz-hd-arc-svg-stack" id="homeArcSvgStack" viewBox="0 0 1000 296" role="img" aria-label="Promax Landscaping">
-                  <defs>
-                    <path id="promaxTitleArcL1" d="M 40 146 Q 500 94 960 146" fill="none" />
-                    <path id="promaxTitleArcL2" d="M 22 258 Q 500 206 978 258" fill="none" />
-                  </defs>
-                  <text class="alz-hd-arc-text alz-hd-arc-text-l1" id="homeArcTextL1">
-                    <textPath href="#promaxTitleArcL1" startOffset="50%" text-anchor="middle" id="homeStackLine1">Promax</textPath>
-                  </text>
-                  <text class="alz-hd-arc-text alz-hd-arc-text-l2" id="homeArcTextL2">
-                    <textPath href="#promaxTitleArcL2" startOffset="50%" text-anchor="middle" id="homeStackLine2">Landscaping</textPath>
-                  </text>
-                </svg>
+              <div class="alz-hd-photo-wrap">
+                <img class="alz-hd-img-desktop" id="homeDesktopImg" src="/src/assets/images/promax_home_hero_desktop.jpg" alt="Promax Landscaping freshly striped lawn and brick estate in Knoxville, TN" referrerpolicy="no-referrer" />
+                <img class="alz-hd-img-mobile" id="homeMobileImg" src="/src/assets/images/promax_home_hero_estate.jpg" alt="Promax Landscaping freshly striped lawn and brick estate in Knoxville, TN" referrerpolicy="no-referrer" />
+              </div>
+              <div class="alz-hd-fade" aria-hidden="true"></div>
+              <div class="alz-hd-brand">
+                <div class="alz-hd-wordmark" id="homeBrandPrimary">PROMAX</div>
+                <div class="alz-hd-subline">
+                  <span class="alz-hd-subline-rule" aria-hidden="true"></span>
+                  <span id="homeBrandSecondary">LANDSCAPING</span>
+                  <span class="alz-hd-subline-rule" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
             <div class="alz-hd-bottom">
               <div class="alz-hd-inner">
                 <div class="alz-hd-left">
-                  <div class="alz-hd-owner" id="homeDesktopOwner">Mario Miguel, <span>Owner</span></div>
-                  <div class="alz-hd-rule"></div>
-                  <div class="alz-hd-phone"><span class="alz-hd-ph-lbl">Ph:</span><span id="homeDesktopPhone">(865) 236-6890</span></div>
+                  <div class="alz-hd-owner" id="homeDesktopOwner">Mario Miguel, Owner</div>
+                  <div class="alz-hd-phone" id="homeDesktopPhone">(865) 236-6890</div>
                 </div>
-                <img class="alz-hd-tree" id="homeDesktopTree" src="/src/assets/images/promax_real_tree_cutout.png" alt="Lush green deciduous shade tree" referrerpolicy="no-referrer" />
+                <svg class="alz-hd-seal" viewBox="0 0 120 120" role="img" aria-label="Knoxville, TN — Free Estimates">
+                  <defs>
+                    <path id="sealTopArc" d="M 18.5,60 A 41.5,41.5 0 1,1 101.5,60" fill="none" />
+                    <path id="sealBottomArc" d="M 12.5,60 A 47.5,47.5 0 0,0 107.5,60" fill="none" />
+                  </defs>
+                  <circle cx="60" cy="60" r="56.5" fill="#012814" stroke="#46c96e" stroke-width="2.6" />
+                  <circle cx="60" cy="60" r="33.5" fill="rgba(70, 201, 110, 0.1)" stroke="#46c96e" stroke-width="1.6" />
+                  <circle cx="14.5" cy="60" r="1.8" fill="#FFFFFF" opacity="0.92" />
+                  <circle cx="105.5" cy="60" r="1.8" fill="#FFFFFF" opacity="0.92" />
+                  <text fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="10.6" letter-spacing="1.05">
+                    <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">KNOXVILLE, TN</textPath>
+                  </text>
+                  <text fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.95">
+                    <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">FREE ESTIMATES</textPath>
+                  </text>
+                  <!-- Stylized emerald grass blades emblem -->
+                  <g fill="#46c96e">
+                    <path d="M58.3 81 C55 67 50.2 53 43.2 44.5 C48.8 52 52.5 64 54.8 81 Z" />
+                    <path d="M55.6 81 C49.8 70.5 43.5 62 37.2 57 C43.2 63.5 48.5 71.5 52.2 81 Z" opacity="0.92" />
+                    <path d="M59.8 81 C59 65 59.3 49 60 37.5 C62 49 62.5 65 62.5 81 Z" />
+                    <path d="M62.2 81 C65.5 67 70.3 53 77.3 44.5 C71.7 52 68 64 65.7 81 Z" />
+                    <path d="M64.9 81 C70.7 70.5 77 62 83.3 57 C77.3 63.5 72 71.5 68.3 81 Z" opacity="0.92" />
+                  </g>
+                </svg>
               </div>
             </div>
           </div>
@@ -1810,7 +1870,6 @@
             </div>
             <div class="alz-gal-scrim"></div>
             <div class="alz-gal-counter" id="galleryCounter">1 / 6</div>
-            <div class="alz-gal-caption" id="galleryCaption"></div>
             <div class="alz-gal-dock-wrap">
               <div class="alz-gal-thumbs" id="galleryThumbs" role="tablist" aria-label="Gallery Thumbnails"></div>
             </div>
@@ -1971,8 +2030,8 @@
       sundayLine: 'Commercial\u00A0&\u00A0Residential\u00A0\u2022\u00A0Free\u00A0Estimates',
       quoteBadgeText: 'Commercial / Residential \u2022 20-Mile Radius of 37923',
 
-      homeGraphicDesktopUrl: '/src/assets/images/promax_front_card_clean_1798483661910.jpg',
-      homeGraphicMobileHeroUrl: '/src/assets/images/promax_mulching_beds_1798483259868.jpg',
+      homeGraphicDesktopUrl: '/src/assets/images/promax_home_hero_desktop.jpg',
+      homeGraphicMobileHeroUrl: '/src/assets/images/promax_home_hero_estate.jpg',
       servicesMode: 'text-grid', // 'text-grid' | 'graphic'
       servicesGraphicUrl: '/src/assets/images/promax_front_card_clean_1798483661910.jpg',
 
@@ -2002,33 +2061,50 @@
         {
           type: 'image',
           src: '/src/assets/images/promax_striped_lawn_1798483524609.jpg',
+          mobileSrc: '/src/assets/images/promax_gal_lawn_4x5.jpg',
           caption: 'Precision Striped Lawn Mowing & Estate Care',
-          focal: '50% 6%'
+          focal: '50% 12%',
+          mobileFocal: '50% 42%'
         },
         {
           type: 'image',
           src: '/src/assets/images/promax_fire_pits_1798483259833.jpg',
-          caption: 'Custom Fire Pits & Outdoor Living Spaces'
+          mobileSrc: '/src/assets/images/promax_gal_firepit_4x5.jpg',
+          caption: 'Custom Fire Pits & Outdoor Living Spaces',
+          focal: '50% 70%',
+          mobileFocal: '50% 58%'
         },
         {
           type: 'image',
           src: '/src/assets/images/promax_bush_trimming_1798483256877.jpg',
-          caption: 'Precision Bush & Hedge Trimming Service'
+          mobileSrc: '/src/assets/images/promax_gal_bush_4x5.jpg',
+          caption: 'Precision Bush & Hedge Trimming Service',
+          focal: '50% 42%',
+          mobileFocal: '50% 28%'
         },
         {
           type: 'image',
-          src: '/src/assets/images/promax_tree_cutting_1798483258657.jpg',
-          caption: 'Tree Cutting & Tree Removal Service'
+          src: '/src/assets/images/promax_tree_cutting_wide_1798575419541.jpg',
+          mobileSrc: '/src/assets/images/promax_gal_tree_4x5.jpg',
+          caption: 'Tree Cutting & Tree Removal Service',
+          focal: '50% 24%',
+          mobileFocal: '50% 35%'
         },
         {
           type: 'image',
           src: '/src/assets/images/promax_mulching_beds_1798483259868.jpg',
-          caption: 'Mulching Landscaping & Clean Bed Edging'
+          mobileSrc: '/src/assets/images/promax_gal_mulch_4x5.jpg',
+          caption: 'Mulching Landscaping & Clean Bed Edging',
+          focal: '50% 50%',
+          mobileFocal: '50% 55%'
         },
         {
           type: 'image',
           src: '/src/assets/images/promax_sod_installation_1798483260660.jpg',
-          caption: 'Professional Sod Installation & Lawn Prep'
+          mobileSrc: '/src/assets/images/promax_gal_sod_4x5.jpg',
+          caption: 'Professional Sod Installation & Lawn Prep',
+          focal: '50% 35%',
+          mobileFocal: '50% 22%'
         }
       ]
     };
@@ -2089,14 +2165,14 @@
       brandLine2Nodes.forEach(function (el) { el.textContent = CLIENT_CONFIG.brandLine2; });
 
       var homeDesktopImg = document.getElementById('homeDesktopImg');
-      if (homeDesktopImg) homeDesktopImg.src = '/src/assets/images/promax_striped_lawn_1798483524609.jpg';
+      if (homeDesktopImg) homeDesktopImg.src = CLIENT_CONFIG.homeGraphicDesktopUrl;
 
-      var homeDesktopTitle = document.getElementById('homeDesktopTitle');
-      if (homeDesktopTitle) homeDesktopTitle.textContent = CLIENT_CONFIG.businessName;
+      var homeMobileImg = document.getElementById('homeMobileImg');
+      if (homeMobileImg) homeMobileImg.src = CLIENT_CONFIG.homeGraphicMobileHeroUrl;
 
       var homeDesktopOwner = document.getElementById('homeDesktopOwner');
       if (homeDesktopOwner) {
-        homeDesktopOwner.innerHTML = CLIENT_CONFIG.ownerFull + ', <span>' + CLIENT_CONFIG.ownerTitle + '</span>';
+        homeDesktopOwner.textContent = CLIENT_CONFIG.ownerFull + ', ' + CLIENT_CONFIG.ownerTitle;
       }
 
       var homeDesktopPhone = document.getElementById('homeDesktopPhone');
@@ -2304,10 +2380,19 @@
       var galMainImg = document.getElementById('galleryMainImg');
       var galMainVid = document.getElementById('galleryMainVid');
       var galCounter = document.getElementById('galleryCounter');
-      var galCaption = document.getElementById('galleryCaption');
       var galThumbs = document.getElementById('galleryThumbs');
       var galStage = document.getElementById('galleryStage');
       var thumbButtons = [];
+      var thumbImages = [];
+
+      function isPortraitGalleryMode() {
+        return document.documentElement.classList.contains('alz-m');
+      }
+
+      function getGalleryItemSrc(item) {
+        if (isPortraitGalleryMode() && item.mobileSrc) return item.mobileSrc;
+        return item.poster || item.src;
+      }
 
       photos.forEach(function (item, idx) {
         var btn = document.createElement('button');
@@ -2315,7 +2400,7 @@
         btn.className = 'alz-gal-thumb' + (idx === 0 ? ' is-active' : '');
         btn.setAttribute('aria-label', 'Photo ' + (idx + 1) + ': ' + item.caption);
         var img = document.createElement('img');
-        img.src = item.poster || item.src;
+        img.src = getGalleryItemSrc(item);
         img.alt = item.caption;
         img.referrerPolicy = 'no-referrer';
         btn.appendChild(img);
@@ -2325,6 +2410,7 @@
         });
         galThumbs.appendChild(btn);
         thumbButtons.push(btn);
+        thumbImages.push(img);
       });
 
       function setGalleryIndex(nextIdx) {
@@ -2332,6 +2418,7 @@
         if (!total) return;
         galleryIndex = ((nextIdx % total) + total) % total;
         var item = photos[galleryIndex];
+        var usePortrait = isPortraitGalleryMode();
 
         if (item.type === 'video') {
           galMediaWrap.classList.add('is-video');
@@ -2341,13 +2428,15 @@
         } else {
           galMediaWrap.classList.remove('is-video');
           if (!galMainVid.paused) galMainVid.pause();
-          galMainImg.src = item.src;
+          var activeSrc = (usePortrait && item.mobileSrc) ? item.mobileSrc : item.src;
+          var activeFocal = (usePortrait && item.mobileFocal) ? item.mobileFocal : (item.focal || '50% 50%');
+          galAmbientImg.src = activeSrc;
+          galMainImg.src = activeSrc;
           galMainImg.alt = item.caption;
-          galMainImg.style.objectPosition = item.focal || '50% 50%';
+          galMainImg.style.objectPosition = activeFocal;
         }
 
         galCounter.textContent = (galleryIndex + 1) + ' / ' + total;
-        galCaption.textContent = item.caption;
 
         thumbButtons.forEach(function (b, i) {
           b.classList.toggle('is-active', i === galleryIndex);
@@ -2359,7 +2448,24 @@
         }
       }
 
+      function syncGalleryViewportAssets() {
+        photos.forEach(function (item, idx) {
+          var tImg = thumbImages[idx];
+          if (tImg) {
+            var desired = getGalleryItemSrc(item);
+            if (tImg.getAttribute('src') !== desired) {
+              tImg.src = desired;
+            }
+          }
+        });
+        setGalleryIndex(galleryIndex);
+      }
+
       setGalleryIndex(0);
+      window.addEventListener('resize', syncGalleryViewportAssets, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncGalleryViewportAssets, 120);
+      }, { passive: true });
 
       /* Tap photo to advance, swipe left/right */
       var swipeStartX = 0;
@@ -2437,9 +2543,8 @@
         if (targetPage === currentPage || isFlipping) return;
         if (targetPage < 0 || targetPage > 3) return;
 
-        var fromFront = currentPage === 0;
         var toFront = targetPage === 0;
-        var needsCardFlip = fromFront !== toFront;
+        var needsCardFlip = (currentPage === 0 && targetPage === 1) || (currentPage === 1 && targetPage === 0);
 
         if (!needsCardFlip) {
           showPanelImmediate(targetPage);
@@ -2508,7 +2613,6 @@
          7. PRELOAD ALL IMAGES FOR ZERO-DELAY PERFORMANCE
          ------------------------------------------------------------------- */
       var preloadList = [
-        '/src/assets/images/promax_real_tree_cutout.png',
         CLIENT_CONFIG.homeGraphicDesktopUrl,
         CLIENT_CONFIG.homeGraphicMobileHeroUrl,
         CLIENT_CONFIG.servicesGraphicUrl
@@ -2518,6 +2622,7 @@
       });
       CLIENT_CONFIG.galleryPhotos.forEach(function (g) {
         if (g.type === 'image' && g.src) preloadList.push(g.src);
+        if (g.mobileSrc) preloadList.push(g.mobileSrc);
         if (g.poster) preloadList.push(g.poster);
       });
 
