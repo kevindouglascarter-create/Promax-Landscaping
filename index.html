@@ -125,6 +125,7 @@
       --header-bg: #115b27;
       --header-fg: #FFFFFF;
       --back: #062010;
+      --charcoal: #111315;
       --action: #1a7a38;
       --acc: #46c96e;
       --nav-gold: #46c96e;
@@ -214,12 +215,12 @@
     }
 
     /* ===================================================================
-       1. ACTIVE STAGE PANEL & 3D CARD FLIP (flex: 1 1 0, ZERO SCROLL)
+       1. ACTIVE STAGE PANEL & 3D CARD FLIP
        =================================================================== */
     .alz-stage {
+      position: relative;
       flex: 1 1 0;
       min-height: 0;
-      position: relative;
       width: 100%;
       overflow: hidden;
       background: var(--back);
@@ -263,53 +264,6 @@
     }
 
     /* ===================================================================
-       SHARED TOP BUSINESS NAME BAR (ALL 3 BACK PAGES: SERVICES, GALLERY, QUOTE)
-       Copy 4.3 Spec: #000000 topband, Playfair Display 700, 40px desk / 30px iPhone & tablet / Android auto-fit
-       =================================================================== */
-    .alz-topband {
-      flex: 0 0 auto;
-      width: 100%;
-      background: var(--green);
-      color: #FFFFFF;
-      padding: calc(12 * var(--px)) calc(20 * var(--px));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    html.alz-m .alz-topband {
-      padding: calc(10 * var(--px)) calc(14 * var(--px));
-    }
-
-    .alz-topband-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
-      font-size: calc(40 * var(--px));
-      line-height: 1.15;
-      color: #FFFFFF;
-      white-space: nowrap;
-      display: inline-block;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    html.alz-m .alz-topband-title,
-    html.alz-tab .alz-topband-title {
-      font-size: calc(30 * var(--px));
-    }
-
-    /* Android phones auto-fit header title so it never cuts off */
-    html.alz-ph:not(.alz-ios) .alz-topband-title {
-      font-size: clamp(18px, 5.8vw, 24px);
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    /* ===================================================================
        SCREEN 1: HOME (FRONT FACE — ALL DEVICES)
        Desktop / Landscape: Full-bleed 16:9 widescreen estate hero image
        with seamless dark-green fade & PROMAX / — LANDSCAPING — wordmark.
@@ -328,7 +282,6 @@
       position: relative;
       overflow: hidden;
       background: #012814;
-      cursor: pointer;
     }
 
     .alz-hd-top {
@@ -366,25 +319,22 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 24%;
+      object-position: 50% 35%;
     }
 
-    /* Bottom fade & HTML wordmark used on Portrait Mobile/Tablet (Desktop 16:9 artwork already integrates them seamlessly) */
+    /* Seamless forest-green transition into the bottom owner/seal bar */
     .alz-hd-fade {
-      display: none;
       position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(1, 40, 20, 0) 56%,
-        rgba(1, 40, 20, 0.65) 78%,
-        #012814 94%,
-        #012814 100%
-      );
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(36 * var(--px));
+      background: linear-gradient(180deg, rgba(1, 40, 20, 0) 0%, #012814 100%);
       pointer-events: none;
       z-index: 2;
     }
 
+    /* Desktop uses baked wordmark in promax_home_hero_desktop.jpg; Mobile/Portrait shows crisp HTML wordmark */
     .alz-hd-brand {
       display: none;
       position: relative;
@@ -394,48 +344,52 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0 calc(20 * var(--px)) calc(15 * var(--px));
+      padding: 0 calc(20 * var(--px)) calc(22 * var(--px));
       pointer-events: none;
     }
 
     .alz-hd-wordmark {
       font-family: 'Poppins', sans-serif;
       font-weight: 700;
-      font-size: calc(44 * var(--px));
-      line-height: 1.02;
+      font-size: calc(50 * var(--px));
+      line-height: 0.96;
       letter-spacing: 0.14em;
       text-indent: 0.14em;
       text-transform: uppercase;
       color: #FFFFFF;
-      text-shadow: 0 calc(3 * var(--px)) calc(16 * var(--px)) rgba(0, 0, 0, 0.52);
+      text-shadow: 0 calc(3 * var(--px)) calc(14 * var(--px)) rgba(0, 0, 0, 0.55);
       white-space: nowrap;
     }
 
     .alz-hd-subline {
-      margin-top: calc(5 * var(--px));
+      margin-top: calc(7 * var(--px));
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: calc(9 * var(--px));
+      gap: calc(10 * var(--px));
       font-family: 'Poppins', sans-serif;
       font-weight: 600;
-      font-size: calc(14 * var(--px));
-      line-height: 1.1;
-      letter-spacing: 0.2em;
-      text-indent: 0.2em;
+      font-size: calc(19 * var(--px));
+      line-height: 1.05;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
       text-transform: uppercase;
-      color: #46c96e;
+      color: #55d87d;
       white-space: nowrap;
     }
 
     .alz-hd-subline-rule {
       display: inline-block;
-      width: calc(28 * var(--px));
-      height: calc(1.5 * var(--px));
+      width: calc(34 * var(--px));
+      height: calc(2 * var(--px));
       border-radius: 999px;
-      background: #46c96e;
-      opacity: 0.85;
+      background: linear-gradient(90deg, rgba(85, 216, 125, 0) 0%, #55d87d 100%);
+      opacity: 0.95;
       flex: 0 0 auto;
+    }
+
+    .alz-hd-subline-rule:last-child {
+      background: linear-gradient(90deg, #55d87d 0%, rgba(85, 216, 125, 0) 100%);
     }
 
     .alz-hd-bottom {
@@ -443,18 +397,18 @@
       flex: 0 0 auto;
       width: 100%;
       background: #012814;
-      border-top: 1px solid rgba(70, 201, 110, 0.34);
+      border-top: 1px solid rgba(70, 201, 110, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(13 * var(--px)) calc(48 * var(--px));
+      padding: calc(18 * var(--px)) calc(32 * var(--px));
       overflow: visible;
       z-index: 5;
     }
 
     .alz-hd-inner {
       width: 100%;
-      max-width: calc(960 * var(--px));
+      max-width: calc(860 * var(--px));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -465,14 +419,14 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: calc(4 * var(--px));
+      gap: calc(3 * var(--px));
       min-width: 0;
     }
 
     .alz-hd-owner {
       font-family: 'Poppins', sans-serif;
       font-weight: 700;
-      font-size: calc(24 * var(--px));
+      font-size: calc(25 * var(--px));
       line-height: 1.15;
       color: #FFFFFF;
       letter-spacing: -0.005em;
@@ -482,32 +436,32 @@
     .alz-hd-phone {
       font-family: 'Poppins', sans-serif;
       font-weight: 500;
-      font-size: calc(19.5 * var(--px));
+      font-size: calc(20 * var(--px));
       line-height: 1.18;
-      color: #cfe3d5;
+      color: #dcebe0;
       letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
     .alz-hd-seal {
       position: relative;
-      width: calc(124 * var(--px));
-      height: calc(124 * var(--px));
-      margin-top: calc(-48 * var(--px));
-      margin-bottom: calc(-4 * var(--px));
+      width: calc(116 * var(--px));
+      height: calc(116 * var(--px));
+      margin: calc(-34 * var(--px)) 0 calc(-8 * var(--px));
       flex: 0 0 auto;
       display: block;
       z-index: 6;
-      filter: drop-shadow(0 calc(6 * var(--px)) calc(14 * var(--px)) rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 calc(6 * var(--px)) calc(14 * var(--px)) rgba(0, 0, 0, 0.48));
     }
 
-    /* Portrait Mobile & Portrait Tablet: use portrait estate hero + crisp HTML wordmark */
+    /* Portrait Mobile & Portrait Tablet: portrait estate hero fading smoothly into deep forest green */
     html.alz-m .alz-hd-photo-wrap {
       inset: auto;
       top: 0;
       left: 0;
+      right: 0;
       width: 100%;
-      height: min(84%, 98vw);
+      height: 76%;
     }
 
     html.alz-m .alz-hd-img-desktop {
@@ -518,31 +472,33 @@
       display: block;
     }
 
-    html.alz-m .alz-hd-photo-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(1, 40, 20, 0) 48%,
-        rgba(1, 40, 20, 0.36) 68%,
-        rgba(1, 40, 20, 0.86) 87%,
-        #012814 100%
-      );
-      pointer-events: none;
-    }
-
     html.alz-m .alz-hd-fade {
       display: block;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(1, 40, 20, 0) 0%, rgba(1, 40, 20, 0.62) 45%, #012814 82%, #012814 100%);
     }
 
     html.alz-m .alz-hd-brand {
       display: flex;
-      padding: 0 calc(16 * var(--px)) calc(28 * var(--px));
+      padding: 0 calc(16 * var(--px)) calc(20 * var(--px));
+    }
+
+    html.alz-m .alz-hd-wordmark {
+      font-size: calc(50 * var(--px));
+    }
+
+    html.alz-m .alz-hd-subline {
+      font-size: calc(19 * var(--px));
+      gap: calc(9 * var(--px));
+    }
+
+    html.alz-m .alz-hd-subline-rule {
+      width: calc(32 * var(--px));
+      height: calc(2 * var(--px));
     }
 
     html.alz-m .alz-hd-bottom {
-      padding: calc(13 * var(--px)) calc(16 * var(--px));
+      padding: calc(14 * var(--px)) calc(18 * var(--px));
     }
 
     html.alz-m .alz-hd-inner {
@@ -551,7 +507,7 @@
     }
 
     html.alz-m .alz-hd-left {
-      gap: calc(3 * var(--px));
+      gap: calc(2 * var(--px));
     }
 
     html.alz-m .alz-hd-owner {
@@ -563,52 +519,50 @@
     }
 
     html.alz-m .alz-hd-seal {
-      width: calc(88 * var(--px));
-      height: calc(88 * var(--px));
-      margin-top: calc(-22 * var(--px));
-      margin-bottom: calc(-4 * var(--px));
+      width: calc(84 * var(--px));
+      height: calc(84 * var(--px));
+      margin: calc(-22 * var(--px)) 0 calc(-4 * var(--px));
     }
 
     /* Android compact phones: crisp non-cropped spacing */
     html.alz-ph:not(.alz-ios) .alz-hd-brand {
-      padding: 0 calc(14 * var(--px)) calc(24 * var(--px));
+      padding: 0 calc(14 * var(--px)) calc(16 * var(--px));
     }
 
     html.alz-ph:not(.alz-ios) .alz-hd-bottom {
-      padding: calc(11 * var(--px)) calc(14 * var(--px));
+      padding: calc(12 * var(--px)) calc(14 * var(--px));
     }
 
     html.alz-ph:not(.alz-ios) .alz-hd-seal {
-      width: calc(84 * var(--px));
-      height: calc(84 * var(--px));
-      margin-top: calc(-20 * var(--px));
-      margin-bottom: calc(-3 * var(--px));
+      width: calc(78 * var(--px));
+      height: calc(78 * var(--px));
+      margin: calc(-18 * var(--px)) 0 calc(-4 * var(--px));
     }
 
-    /* Portrait Tablet (iPad): fill entire hero space with generous scale inside portrait frame */
+    /* Portrait Tablet (iPad): generous scale inside portrait frame */
     html.alz-m.alz-tab .alz-hd-photo-wrap {
-      height: 100%;
+      height: 74%;
     }
 
     html.alz-m.alz-tab .alz-hd-brand {
-      padding: 0 calc(20 * var(--px)) calc(34 * var(--px));
+      padding: 0 calc(20 * var(--px)) calc(26 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-wordmark {
-      font-size: calc(52 * var(--px));
+      font-size: calc(58 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-subline {
-      font-size: calc(16.5 * var(--px));
+      font-size: calc(22 * var(--px));
       gap: calc(11 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-subline-rule {
-      width: calc(38 * var(--px));
+      width: calc(40 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-bottom {
-      padding: calc(15 * var(--px)) calc(28 * var(--px));
+      padding: calc(18 * var(--px)) calc(26 * var(--px));
     }
 
     html.alz-m.alz-tab .alz-hd-owner {
@@ -620,10 +574,9 @@
     }
 
     html.alz-m.alz-tab .alz-hd-seal {
-      width: calc(108 * var(--px));
-      height: calc(108 * var(--px));
-      margin-top: calc(-34 * var(--px));
-      margin-bottom: calc(-4 * var(--px));
+      width: calc(104 * var(--px));
+      height: calc(104 * var(--px));
+      margin: calc(-28 * var(--px)) 0 calc(-6 * var(--px));
     }
 
     /* ===================================================================
@@ -631,7 +584,28 @@
        Supports both "text-grid" (default) and "graphic" mode via CLIENT_CONFIG
        =================================================================== */
     .alz-services-panel {
-      background: var(--back);
+      background: radial-gradient(circle at 50% 0%, rgba(42, 128, 56, 0.24) 0%, rgba(13, 33, 18, 0) 68%), var(--back);
+    }
+
+    .alz-srv-logo-wrap {
+      flex: 0 0 auto;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: calc(14 * var(--px)) calc(14 * var(--px)) calc(4 * var(--px));
+      pointer-events: none;
+    }
+
+    .alz-srv-logo-wrap .alz-gal-logo::before {
+      display: none;
+    }
+
+    html.alz-m .alz-srv-logo-wrap {
+      padding: calc(12 * var(--px)) calc(12 * var(--px)) calc(2 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-srv-logo-wrap {
+      padding: calc(8 * var(--px)) calc(10 * var(--px)) 0;
     }
 
     .alz-services-body {
@@ -641,19 +615,19 @@
       flex-direction: column;
       justify-content: space-evenly;
       align-items: center;
-      padding: calc(16 * var(--px)) calc(38 * var(--px));
+      padding: calc(8 * var(--px)) calc(38 * var(--px)) calc(14 * var(--px));
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(42, 128, 56, 0.24) 0%, rgba(13, 33, 18, 0) 68%), var(--back);
+      background: transparent;
     }
 
     html.alz-m .alz-services-body {
-      padding: calc(10 * var(--px)) calc(12 * var(--px));
+      padding: calc(6 * var(--px)) calc(12 * var(--px)) calc(10 * var(--px));
       justify-content: space-between;
       gap: calc(7 * var(--px));
     }
 
     html.alz-ph:not(.alz-ios) .alz-services-body {
-      padding: calc(8 * var(--px)) calc(10 * var(--px));
+      padding: calc(5 * var(--px)) calc(10 * var(--px)) calc(8 * var(--px));
       gap: calc(5 * var(--px));
     }
 
@@ -674,22 +648,6 @@
       flex: 0 0 auto;
     }
 
-    .alz-srv-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
-      font-size: calc(34 * var(--px));
-      color: #FFFFFF;
-      line-height: 1.1;
-    }
-
-    html.alz-m .alz-srv-title {
-      font-size: calc(22 * var(--px));
-    }
-
-    html.alz-ph .alz-srv-title {
-      display: none;
-    }
-
     .alz-srv-sub {
       font-family: 'Roboto Condensed', sans-serif;
       font-weight: 700;
@@ -697,15 +655,11 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--acc);
-      margin-top: calc(4 * var(--px));
+      margin-top: 0;
     }
 
     html.alz-m .alz-srv-sub {
       font-size: calc(10.5 * var(--px));
-      margin-top: calc(2.5 * var(--px));
-    }
-
-    html.alz-ph .alz-srv-sub {
       margin-top: 0;
     }
 
@@ -876,6 +830,7 @@
       font-family: 'Roboto', sans-serif;
       font-size: calc(13.5 * var(--px));
       color: rgba(255, 255, 255, 0.86);
+      width: 100%;
       text-align: center;
       flex: 0 0 auto;
       line-height: 1.25;
@@ -889,18 +844,13 @@
       font-size: calc(10.5 * var(--px));
     }
 
-    .alz-srv-note strong {
-      color: var(--acc);
-      font-weight: 700;
-    }
-
     /* ===================================================================
        SCREEN 3: GALLERY (BACK SLIDE 2)
        Full-bleed edge-to-edge media, subtle bottom scrim, top-right 1 / X pill,
        bottom-left white caption, centered frosted thumbnail dock (NO lightbox)
        =================================================================== */
     .alz-gallery-panel {
-      background: #000000;
+      background: var(--charcoal);
     }
 
     .alz-gal-stage {
@@ -909,7 +859,7 @@
       position: relative;
       width: 100%;
       overflow: hidden;
-      background: #050a06;
+      background: var(--charcoal);
       cursor: pointer;
     }
 
@@ -963,27 +913,144 @@
       display: block;
     }
 
-    /* Subtle bottom dark scrim */
+    /* Subtle bottom gradient scrim for thumbnail dock readability */
     .alz-gal-scrim {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 44%;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.86) 100%);
+      height: 28%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 100%);
       pointer-events: none;
       z-index: 2;
     }
 
-    /* Top-right 1 / X dark pill counter */
-    .alz-gal-counter {
+    /* Top-center PROMAX / — LANDSCAPING — logo across all Gallery photos & devices */
+    .alz-gal-logo-wrap {
       position: absolute;
       top: calc(14 * var(--px));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .alz-gal-logo {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+
+    .alz-gal-logo::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -46%);
+      width: 165%;
+      height: 225%;
+      background: radial-gradient(
+        ellipse 54% 50% at 50% 50%,
+        rgba(1, 16, 8, 0.80) 0%,
+        rgba(2, 20, 10, 0.54) 44%,
+        rgba(2, 20, 10, 0) 100%
+      );
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .alz-gal-logo-main {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: calc(46 * var(--px));
+      line-height: 0.96;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 calc(3 * var(--px)) calc(14 * var(--px)) rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.92);
+      white-space: nowrap;
+    }
+
+    .alz-gal-logo-sub {
+      margin-top: calc(5 * var(--px));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(10 * var(--px));
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: calc(17.5 * var(--px));
+      line-height: 1.05;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      text-transform: uppercase;
+      color: #55d87d;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(1, 20, 9, 0.90);
+      white-space: nowrap;
+    }
+
+    .alz-gal-logo-rule {
+      display: inline-block;
+      width: calc(32 * var(--px));
+      height: calc(2 * var(--px));
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(85, 216, 125, 0) 0%, #55d87d 100%);
+      opacity: 0.95;
+      flex: 0 0 auto;
+    }
+
+    .alz-gal-logo-rule:last-child {
+      background: linear-gradient(90deg, #55d87d 0%, rgba(85, 216, 125, 0) 100%);
+    }
+
+    html.alz-m .alz-gal-logo-wrap {
+      top: calc(12 * var(--px));
+    }
+
+    html.alz-m .alz-gal-logo-main {
+      font-size: calc(30 * var(--px));
+    }
+
+    html.alz-m .alz-gal-logo-sub {
+      margin-top: calc(3.5 * var(--px));
+      gap: calc(6 * var(--px));
+      font-size: calc(11.5 * var(--px));
+    }
+
+    html.alz-m .alz-gal-logo-rule {
+      width: calc(20 * var(--px));
+      height: calc(1.6 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-gal-logo-main {
+      font-size: calc(38 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-gal-logo-sub {
+      gap: calc(8 * var(--px));
+      font-size: calc(14.5 * var(--px));
+    }
+
+    html.alz-m.alz-tab .alz-gal-logo-rule {
+      width: calc(26 * var(--px));
+      height: calc(1.8 * var(--px));
+    }
+
+    /* Upper-right 1 / X dark pill counter */
+    .alz-gal-counter {
+      position: absolute;
+      top: calc(18 * var(--px));
       right: calc(18 * var(--px));
       z-index: 4;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: calc(1.8 * var(--px)) solid rgba(255, 255, 255, 0.85);
       border-radius: 999px;
       padding: calc(5 * var(--px)) calc(13 * var(--px));
       font-family: 'Poppins', sans-serif;
@@ -994,41 +1061,23 @@
     }
 
     html.alz-m .alz-gal-counter {
-      top: calc(10 * var(--px));
+      top: calc(14 * var(--px));
       right: calc(12 * var(--px));
       font-size: calc(11.5 * var(--px));
       padding: calc(4 * var(--px)) calc(10 * var(--px));
     }
 
-    /* Bottom-left white caption */
-    .alz-gal-caption {
-      position: absolute;
-      left: calc(22 * var(--px));
-      bottom: calc(82 * var(--px));
-      max-width: calc(760 * var(--px));
-      z-index: 4;
-      color: #FFFFFF;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      font-size: calc(17 * var(--px));
-      line-height: 1.25;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
-      pointer-events: none;
+    html.alz-m.alz-tab .alz-gal-counter {
+      top: calc(16 * var(--px));
+      right: calc(16 * var(--px));
     }
 
-    html.alz-m .alz-gal-caption {
-      left: calc(12 * var(--px));
-      right: calc(12 * var(--px));
-      bottom: calc(74 * var(--px));
-      font-size: calc(13.5 * var(--px));
-    }
-
-    /* Frosted translucent thumbnail dock centered at bottom */
+    /* Frosted translucent thumbnail dock centered at bottom of Gallery stage */
     .alz-gal-dock-wrap {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: calc(12 * var(--px));
+      bottom: calc(14 * var(--px));
       z-index: 5;
       display: flex;
       justify-content: center;
@@ -1106,7 +1155,7 @@
        SCREEN 4: QUOTE (BACK SLIDE 3)
        =================================================================== */
     .alz-quote-panel {
-      background: var(--back);
+      background: radial-gradient(circle at 50% 0%, rgba(42, 128, 56, 0.26) 0%, rgba(13, 33, 18, 0) 68%), var(--back);
     }
 
     .alz-quote-body {
@@ -1116,12 +1165,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: calc(18 * var(--px)) calc(32 * var(--px));
+      padding: calc(10 * var(--px)) calc(32 * var(--px)) calc(18 * var(--px));
       text-align: center;
       overflow: hidden;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      background: radial-gradient(circle at 50% 15%, rgba(42, 128, 56, 0.26) 0%, rgba(13, 33, 18, 0) 68%), var(--back);
+      background: transparent;
       gap: calc(16 * var(--px));
     }
 
@@ -1195,7 +1244,7 @@
       border-radius: 50%;
       background: var(--action);
       color: #FFFFFF;
-      border: calc(2 * var(--px)) solid rgba(142, 224, 52, 0.55);
+      border: calc(2.5 * var(--px)) solid rgba(142, 224, 52, 0.95);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1240,7 +1289,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: calc(5 * var(--px));
+      gap: calc(3 * var(--px));
       font-family: 'Roboto', sans-serif;
       font-weight: 500;
       font-size: calc(16 * var(--px));
@@ -1248,6 +1297,15 @@
       color: #FFFFFF;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+    }
+
+    .alz-q-hours-heading {
+      display: inline-block;
+      white-space: nowrap !important;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
+      transform-origin: center center;
     }
 
     #quoteHoursLine {
@@ -1263,12 +1321,12 @@
 
     html.alz-m .alz-q-hours {
       font-size: calc(13.2 * var(--px));
-      gap: calc(4 * var(--px));
+      gap: calc(2.5 * var(--px));
     }
 
     html.alz-ph:not(.alz-ios) .alz-q-hours {
       font-size: clamp(10.5px, 3.2vw, 13.5px);
-      gap: 4px;
+      gap: 2.5px;
     }
 
     .alz-q-hours .alz-q-sunday {
@@ -1369,62 +1427,84 @@
     .alz-call-strip {
       flex: 0 0 auto;
       width: 100%;
-      background: var(--green);
-      padding: calc(8 * var(--px)) calc(14 * var(--px));
+      background: #000000;
+      padding: calc(9 * var(--px)) calc(14 * var(--px));
       display: flex;
       align-items: center;
       justify-content: center;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      z-index: 10;
+    }
+
+    html.alz-m .alz-call-strip {
+      padding: calc(8 * var(--px)) calc(14 * var(--px));
     }
 
     .alz-call-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: calc(9 * var(--px));
-      background: #0a0703;
+      gap: calc(12 * var(--px));
+      min-height: calc(48 * var(--px));
+      background: #000000;
       color: #FFFFFF;
       text-decoration: none;
       border-radius: 999px;
-      padding: calc(7 * var(--px)) calc(24 * var(--px));
+      padding: calc(11 * var(--px)) calc(28 * var(--px));
       font-family: 'Poppins', sans-serif;
       font-weight: 700;
-      font-size: calc(17 * var(--px));
-      letter-spacing: 0.03em;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: calc(21 * var(--px));
+      letter-spacing: 0.02em;
+      border: calc(2.2 * var(--px)) solid rgba(255, 255, 255, 0.94);
       box-shadow: none;
-      line-height: 1.1;
+      line-height: 1.05;
     }
 
     html.alz-m .alz-call-pill {
-      font-size: calc(15.5 * var(--px));
-      padding: calc(7 * var(--px)) calc(20 * var(--px));
+      min-height: calc(46 * var(--px));
+      font-size: calc(20 * var(--px));
+      padding: calc(10 * var(--px)) calc(26 * var(--px));
+      gap: calc(11 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-call-pill {
+      min-height: calc(42 * var(--px));
+      font-size: calc(18.5 * var(--px));
+      padding: calc(9 * var(--px)) calc(23 * var(--px));
+      gap: calc(10 * var(--px));
     }
 
     .alz-call-pill svg {
-      width: calc(16 * var(--px));
-      height: calc(16 * var(--px));
-      fill: var(--acc);
+      width: calc(22 * var(--px));
+      height: calc(22 * var(--px));
+      fill: #FFFFFF;
       flex: 0 0 auto;
     }
 
+    html.alz-m .alz-call-pill svg {
+      width: calc(21 * var(--px));
+      height: calc(21 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-call-pill svg {
+      width: calc(19 * var(--px));
+      height: calc(19 * var(--px));
+    }
+
     /* ===================================================================
-       3. UNIFIED TWO-ROW NAVIGATION BAR (LOCKED MASTER COPY 5 ALIGNMENT)
+       3. SOLID BLACK 2-ROW NAVIGATION BAR
        =================================================================== */
     .alz-nav {
       flex: 0 0 auto;
       width: 100%;
       background: #000000;
-      z-index: 10;
     }
 
-    /* Row 1: Gallery + 4 Dots + Quote */
+    /* Row 1: Gallery + Quote */
     .alz-nav-row1 {
       width: 100%;
-      background: #0d0e0e;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      padding: calc(9 * var(--px)) 23%;
+      background: #000000;
+      border-bottom: none;
+      padding: calc(6 * var(--px)) 23%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1433,12 +1513,12 @@
 
     /* Landscape Tablet */
     html.alz-mt:not(.alz-m) .alz-nav-row1 {
-      padding: calc(9 * var(--px)) 16%;
+      padding: calc(6 * var(--px)) 16%;
     }
 
     /* Portrait Mobile / Tablet */
     html.alz-m .alz-nav-row1 {
-      padding: calc(9 * var(--px)) calc(12 * var(--px));
+      padding: calc(6 * var(--px)) calc(12 * var(--px));
     }
 
     .alz-nav-pill {
@@ -1454,7 +1534,7 @@
       border-radius: 999px;
       background: #000000;
       color: #FFFFFF;
-      border: calc(1.6 * var(--px)) solid #FFFFFF;
+      border: calc(2.2 * var(--px)) solid rgba(255, 255, 255, 0.94);
       font-family: 'Poppins', sans-serif;
       font-weight: 700;
       font-size: calc(13.5 * var(--px));
@@ -1481,7 +1561,7 @@
     .alz-nav-pill.is-active {
       background: var(--nav-gold);
       border-color: var(--nav-gold);
-      color: #000000;
+      color: #0b140d;
       box-shadow: none;
     }
 
@@ -1489,7 +1569,7 @@
     .alz-nav-row2 {
       width: 100%;
       background: #000000;
-      height: calc(94 * var(--px));
+      height: calc(86 * var(--px));
       padding: 0 27%;
       display: flex;
       align-items: center;
@@ -1527,7 +1607,7 @@
       height: calc(48 * var(--px));
       border-radius: 50%;
       background: #000000;
-      border: calc(2 * var(--px)) solid #FFFFFF;
+      border: calc(2.2 * var(--px)) solid rgba(255, 255, 255, 0.94);
       color: #FFFFFF;
       display: flex;
       align-items: center;
@@ -1555,7 +1635,7 @@
     .alz-nav-circle-btn.is-active .alz-nav-circle {
       background: var(--nav-gold);
       border-color: var(--nav-gold);
-      color: #000000;
+      color: #0b140d;
       box-shadow: none;
     }
 
@@ -1564,47 +1644,56 @@
     }
 
     /* ===================================================================
-       4. WHITE KNOXVILLE NEIGHBORHOOD SERVICES FOOTER (COPY 4.3 EXACT SPEC)
-       Pad: 8px 16px 10px desk / 8px 10px 10px mob (NO safe-area-inset-bottom)
-       Font: Roboto Condensed 700, 30px desk / clamp(13px, 4.1vw, 17px) mob
-       Arrow: Bold black 45-deg UP-RIGHT DIAGONAL (NE) inline SVG (~0.72em)
+       4. BLACK KNOXVILLE NEIGHBORHOOD SERVICES FOOTER PILL
        =================================================================== */
     .alz-footer {
       flex: 0 0 auto;
       width: 100%;
-      background: #FFFFFF;
-      color: #111111;
-      padding: calc(7 * var(--px)) calc(15 * var(--px)) calc(8 * var(--px));
+      background: #000000;
+      color: #FFFFFF;
+      padding: calc(7 * var(--px)) calc(15 * var(--px)) calc(9 * var(--px));
       display: flex;
       align-items: center;
       justify-content: center;
-      border-top: 1px solid #e5e5e5;
-      z-index: 10;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     html.alz-m .alz-footer {
-      padding: calc(7 * var(--px)) calc(10 * var(--px)) calc(8 * var(--px));
+      padding: calc(7 * var(--px)) calc(10 * var(--px)) calc(9 * var(--px));
     }
 
     #footerDirectoryLink {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.28em;
-      color: #111111;
+      gap: 0.44em;
+      padding: calc(4 * var(--px)) calc(16 * var(--px)) calc(4 * var(--px)) calc(12 * var(--px));
+      border-radius: 999px;
+      background: #000000;
+      border: calc(2 * var(--px)) solid rgba(255, 255, 255, 0.88);
+      color: #FFFFFF;
       text-decoration: none;
       font-family: 'Roboto Condensed', sans-serif;
       font-weight: 700;
-      font-size: calc(24 * var(--px));
-      line-height: 1.1;
-      letter-spacing: 0.01em;
+      font-size: calc(17.5 * var(--px));
+      line-height: 1.15;
+      letter-spacing: 0.015em;
       white-space: nowrap;
       pointer-events: none;
       cursor: default;
     }
 
     html.alz-m #footerDirectoryLink {
-      font-size: clamp(12.5px, 3.7vw, 15.5px);
+      padding: calc(4 * var(--px)) calc(13 * var(--px)) calc(4 * var(--px)) calc(10 * var(--px));
+      font-size: clamp(12px, 3.5vw, 15px);
+    }
+
+    .alz-footer-kns-logo {
+      height: 1.48em;
+      width: auto;
+      flex: 0 0 auto;
+      display: block;
+      object-fit: contain;
     }
 
     #footerDirectoryLink svg {
@@ -1676,7 +1765,7 @@
       width: calc(34 * var(--px));
       height: calc(34 * var(--px));
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: calc(2 * var(--px)) solid rgba(255, 255, 255, 0.88);
       background: #151515;
       color: #FFFFFF;
       font-size: calc(20 * var(--px));
@@ -1794,7 +1883,7 @@
 
         <!-- PANEL 0: HOME (FRONT FACE) -->
         <section class="alz-panel alz-home-panel is-active" id="panelHome" aria-label="Home — Business Card Front">
-          <div class="alz-home-desktop" id="homeDesktopTrigger" title="Tap to view Services">
+          <div class="alz-home-desktop" id="homeDesktopTrigger">
             <div class="alz-hd-top">
               <div class="alz-hd-photo-wrap">
                 <img class="alz-hd-img-desktop" id="homeDesktopImg" src="/src/assets/images/promax_home_hero_desktop.jpg" alt="Promax Landscaping freshly striped lawn and brick estate in Knoxville, TN" referrerpolicy="no-referrer" />
@@ -1814,7 +1903,6 @@
               <div class="alz-hd-inner">
                 <div class="alz-hd-left">
                   <div class="alz-hd-owner" id="homeDesktopOwner">Mario Miguel, Owner</div>
-                  <div class="alz-hd-phone" id="homeDesktopPhone">(865) 236-6890</div>
                 </div>
                 <svg class="alz-hd-seal" viewBox="0 0 120 120" role="img" aria-label="Knoxville, TN — Free Estimates">
                   <defs>
@@ -1847,21 +1935,24 @@
 
         <!-- PANEL 1: SERVICES (BACK SLIDE 1) -->
         <section class="alz-panel alz-services-panel" id="panelServices" aria-label="Services">
-          <header class="alz-topband">
-            <span class="alz-topband-title" data-bind="brandLine1">Promax Landscaping</span>
-          </header>
+          <div class="alz-srv-logo-wrap" aria-label="Promax Landscaping">
+            <div class="alz-gal-logo">
+              <span class="alz-gal-logo-main">PROMAX</span>
+              <span class="alz-gal-logo-sub">
+                <span class="alz-gal-logo-rule" aria-hidden="true"></span>
+                <span>LANDSCAPING</span>
+                <span class="alz-gal-logo-rule" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
 
           <div class="alz-services-body" id="servicesBody">
             <!-- Populated cleanly from CLIENT_CONFIG (supports both "text-grid" and "graphic" modes) -->
           </div>
         </section>
 
-        <!-- PANEL 2: GALLERY (BACK SLIDE 2) -->
+        <!-- PANEL 2: GALLERY (BACK SLIDE 2 — FULL-BLEED PHOTO GALLERY) -->
         <section class="alz-panel alz-gallery-panel" id="panelGallery" aria-label="Work Gallery">
-          <header class="alz-topband">
-            <span class="alz-topband-title" data-bind="brandLine1">Promax Landscaping</span>
-          </header>
-
           <div class="alz-gal-stage" id="galleryStage" aria-live="polite">
             <div class="alz-gal-media-wrap" id="galleryMediaWrap">
               <img class="alz-gal-ambient" id="galleryAmbientImg" src="" alt="" aria-hidden="true" referrerpolicy="no-referrer" />
@@ -1869,6 +1960,16 @@
               <video class="alz-gal-main-vid" id="galleryMainVid" playsinline muted loop autoplay></video>
             </div>
             <div class="alz-gal-scrim"></div>
+            <div class="alz-gal-logo-wrap" aria-label="Promax Landscaping">
+              <div class="alz-gal-logo">
+                <span class="alz-gal-logo-main">PROMAX</span>
+                <span class="alz-gal-logo-sub">
+                  <span class="alz-gal-logo-rule" aria-hidden="true"></span>
+                  <span>LANDSCAPING</span>
+                  <span class="alz-gal-logo-rule" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
             <div class="alz-gal-counter" id="galleryCounter">1 / 6</div>
             <div class="alz-gal-dock-wrap">
               <div class="alz-gal-thumbs" id="galleryThumbs" role="tablist" aria-label="Gallery Thumbnails"></div>
@@ -1878,9 +1979,16 @@
 
         <!-- PANEL 3: QUOTE (BACK SLIDE 3) -->
         <section class="alz-panel alz-quote-panel" id="panelQuote" aria-label="Get a Free Quote">
-          <header class="alz-topband">
-            <span class="alz-topband-title" data-bind="brandLine1">Promax Landscaping</span>
-          </header>
+          <div class="alz-srv-logo-wrap" aria-label="Promax Landscaping">
+            <div class="alz-gal-logo">
+              <span class="alz-gal-logo-main">PROMAX</span>
+              <span class="alz-gal-logo-sub">
+                <span class="alz-gal-logo-rule" aria-hidden="true"></span>
+                <span>LANDSCAPING</span>
+                <span class="alz-gal-logo-rule" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
 
           <div class="alz-quote-body">
             <h2 class="alz-q-title">Get a Free Quote</h2>
@@ -1891,6 +1999,7 @@
             </div>
 
             <div class="alz-q-hours">
+              <div class="alz-q-hours-heading" id="quoteHoursHeading"></div>
               <div id="quoteHoursLine"></div>
               <div class="alz-q-sunday" id="quoteSundayLine"></div>
             </div>
@@ -1910,17 +2019,17 @@
       </div>
     </main>
 
-    <!-- 2. STICKY BRAND CALL STRIP (NO GLOW) -->
+    <!-- 2. STICKY BLACK CALL STRIP -->
     <div class="alz-call-strip">
       <a class="alz-call-pill" id="stickyCallLink" href="tel:+18652366890" aria-label="Call Promax Landscaping at (865) 236-6890">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+          <path d="M3 4.5C3 3.4 3.9 2.5 5 2.5h3.2c1 0 1.9.7 2.1 1.7l.8 3.4c.2.9-.2 1.8-1 2.3l-1.3.5q1.6 3.2 4.8 4.8l.5-1.3c.5-.8 1.4-1.2 2.3-1l3.4.8c1 .2 1.7 1.1 1.7 2.1V19c0 1.1-.9 2-2 2Q2.6 21.4 3 4.5Z" />
         </svg>
         <span id="stickyCallText">(865) 236-6890</span>
       </a>
     </div>
 
-    <!-- 3. UNIFIED TWO-ROW NAVIGATION BAR (ALL 4 PAGES, ALL PLATFORMS) -->
+    <!-- 3. SOLID BLACK 2-ROW NAVIGATION BAR -->
     <nav class="alz-nav" aria-label="Primary Navigation">
       <!-- Row 1: Gallery Pill + Quote Pill -->
       <div class="alz-nav-row1">
@@ -1961,9 +2070,10 @@
       </div>
     </nav>
 
-    <!-- 4. WHITE KNOXVILLE NEIGHBORHOOD SERVICES FOOTER -->
+    <!-- 4. BLACK KNOXVILLE NEIGHBORHOOD SERVICES FOOTER PILL -->
     <footer class="alz-footer">
       <a id="footerDirectoryLink" aria-disabled="true" tabindex="-1">
+        <img class="alz-footer-kns-logo" src="/src/assets/images/kns_logo_dark.png" alt="KNS" referrerpolicy="no-referrer" />
         <span>Knoxville Neighborhood Services</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -2025,10 +2135,11 @@
       locationUrl: 'https://www.google.com/maps/search/?api=1&query=Knoxville+TN+37923',
       facebookUrl: '',
       directoryUrl: 'https://knoxvilleneighborhoodservices.com',
-      tagline: 'Commercial / Residential \u2022 Reasonable Rates',
-      hoursLine: 'Business\u00A0Hours:\u00A0Mon\u2060\u2013\u2060Sat\u00A07:00\u00A0AM\u00A0\u2060\u2013\u2060\u00A06:00\u00A0PM',
-      sundayLine: 'Commercial\u00A0&\u00A0Residential\u00A0\u2022\u00A0Free\u00A0Estimates',
-      quoteBadgeText: 'Commercial / Residential \u2022 20-Mile Radius of 37923',
+      tagline: 'Commercial and Residential \u2022 Reasonable Rates',
+      hoursHeading: 'Business Hours:',
+      hoursLine: 'Mon-Sat 7:00am-6:00pm',
+      sundayLine: 'Closed Sunday',
+      quoteBadgeText: 'Commercial and Residential \u2022 Free Estimates',
 
       homeGraphicDesktopUrl: '/src/assets/images/promax_home_hero_desktop.jpg',
       homeGraphicMobileHeroUrl: '/src/assets/images/promax_home_hero_estate.jpg',
@@ -2054,7 +2165,7 @@
         { title: 'Fire Pits', img: '/src/assets/images/promax_fire_pits_1798483259833.jpg', galleryIndex: 1 },
         { title: 'Bush Trimming', img: '/src/assets/images/promax_bush_trimming_1798483256877.jpg', galleryIndex: 2 },
         { title: 'Mulching Landscaping', img: '/src/assets/images/promax_mulching_beds_1798483259868.jpg', galleryIndex: 4 },
-        { title: 'Sod Installation', img: '/src/assets/images/promax_sod_installation_1798483260660.jpg', galleryIndex: 5 }
+        { title: 'Sod Installation', img: '/src/assets/images/promax_sod_wide_1798660499755.jpg', galleryIndex: 5 }
       ],
 
       galleryPhotos: [
@@ -2100,10 +2211,10 @@
         },
         {
           type: 'image',
-          src: '/src/assets/images/promax_sod_installation_1798483260660.jpg',
+          src: '/src/assets/images/promax_sod_wide_1798660499755.jpg',
           mobileSrc: '/src/assets/images/promax_gal_sod_4x5.jpg',
           caption: 'Professional Sod Installation & Lawn Prep',
-          focal: '50% 35%',
+          focal: '50% 68%',
           mobileFocal: '50% 22%'
         }
       ]
@@ -2202,9 +2313,10 @@
         } else {
           var headingWrap = document.createElement('div');
           headingWrap.className = 'alz-srv-heading-wrap';
-          headingWrap.innerHTML =
-            '<h2 class="alz-srv-title">Complete Lawn &amp; Landscape Services</h2>' +
-            '<div class="alz-srv-sub">Commercial / Residential &bull; Reasonable Rates</div>';
+          var srvSub = document.createElement('div');
+          srvSub.className = 'alz-srv-sub';
+          srvSub.textContent = CLIENT_CONFIG.tagline;
+          headingWrap.appendChild(srvSub);
           servicesBody.appendChild(headingWrap);
 
           var ul = document.createElement('ul');
@@ -2248,7 +2360,7 @@
 
           var note = document.createElement('div');
           note.className = 'alz-srv-note';
-          note.innerHTML = 'Serving within <strong>' + CLIENT_CONFIG.serviceAreaRadiusMiles + ' miles of ' + CLIENT_CONFIG.serviceAreaZip + '</strong> (' + CLIENT_CONFIG.city + ') &bull; Tap any service photo to view Gallery';
+          note.textContent = 'Tap any service photo to view Gallery';
           servicesBody.appendChild(note);
         }
       }
@@ -2354,6 +2466,9 @@
           quoteActions.appendChild(a);
         });
       }
+
+      var quoteHoursHeading = document.getElementById('quoteHoursHeading');
+      if (quoteHoursHeading) quoteHoursHeading.textContent = CLIENT_CONFIG.hoursHeading;
 
       var quoteHoursLine = document.getElementById('quoteHoursLine');
       if (quoteHoursLine) quoteHoursLine.textContent = CLIENT_CONFIG.hoursLine;
@@ -2582,20 +2697,6 @@
         });
       });
 
-      /* Tap front card on Home to flip to Services */
-      var homeDesktopTrigger = document.getElementById('homeDesktopTrigger');
-      if (homeDesktopTrigger) {
-        homeDesktopTrigger.addEventListener('click', function () {
-          navigateTo(1);
-        });
-      }
-      var homeMobileCardTrigger = document.getElementById('homeMobileCardTrigger');
-      if (homeMobileCardTrigger) {
-        homeMobileCardTrigger.addEventListener('click', function () {
-          navigateTo(1);
-        });
-      }
-
       /* Arrow key navigation on Gallery */
       document.addEventListener('keydown', function (e) {
         if (currentPage === 2) {
@@ -2667,34 +2768,13 @@
         fitArcLine('promaxTitleArcL2', 'homeArcTextL2', 'homeStackLine2', 20, 980, 0.92, 64);
       }
 
-      function fitTopbandTitles() {
-        var titles = document.querySelectorAll('.alz-topband-title');
-        titles.forEach(function (el) {
-          el.style.fontSize = '';
-          var parent = el.parentElement;
-          var maxW = el.clientWidth;
-          if (parent) {
-            var ps = window.getComputedStyle(parent);
-            var innerW = parent.clientWidth - parseFloat(ps.paddingLeft || 0) - parseFloat(ps.paddingRight || 0) - 4;
-            if (innerW > 0) maxW = innerW;
-          }
-          var guard = 0;
-          while (maxW > 0 && el.scrollWidth > maxW && guard < 24) {
-            var cs = parseFloat(window.getComputedStyle(el).fontSize);
-            if (!cs || cs <= 14) break;
-            el.style.fontSize = (cs - 1) + 'px';
-            guard++;
-          }
-        });
-      }
-
       function fitQuoteLines() {
         var qBody = document.querySelector('.alz-quote-body');
         if (!qBody) return;
         var qs = window.getComputedStyle(qBody);
         var maxW = qBody.clientWidth - parseFloat(qs.paddingLeft || 0) - parseFloat(qs.paddingRight || 0) - 12;
         if (!maxW || maxW <= 0) return;
-        ['quoteHoursLine', 'quoteSundayLine', 'quoteBadgeText'].forEach(function (id) {
+        ['quoteHoursHeading', 'quoteHoursLine', 'quoteSundayLine', 'quoteBadgeText'].forEach(function (id) {
           var el = document.getElementById(id);
           if (!el) return;
           el.style.fontSize = '';
@@ -2715,7 +2795,6 @@
 
       function fitAllTitles() {
         fitHomeArcTitle();
-        fitTopbandTitles();
         fitQuoteLines();
       }
 

@@ -3,6 +3,6 @@
   "description": "Digital business card website for Promax Landscaping in Knoxville, TN — commercial & residential mowing, mulching, bush trimming, tree cutting, sod installation, fire pits, river rock, and pressure washing.",
   "requestFramePermissions": [],
   "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+    "majorCapabilities": []
   ]
 }
