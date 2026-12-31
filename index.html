@@ -58,7 +58,7 @@
     "description": "Commercial and residential lawn care and landscaping services in Knoxville, TN including mowing, mulching, bush trimming, tree cutting, sod installation, fire pits, river rock, aeration, seeding, pressure washing, weed pulling, and gutter cleaning.",
     "serviceType": [
       "Mowing",
-      "Mulching Landscaping",
+      "Mulching",
       "Bush Trimming Service",
       "Tree Cutting Service",
       "Fire Pits",
@@ -429,7 +429,7 @@
       font-size: calc(25 * var(--px));
       line-height: 1.15;
       color: #FFFFFF;
-      letter-spacing: -0.005em;
+      letter-spacing: 0.04em;
       white-space: nowrap;
     }
 
@@ -512,6 +512,7 @@
 
     html.alz-m .alz-hd-owner {
       font-size: calc(18.5 * var(--px));
+      letter-spacing: 0.03em;
     }
 
     html.alz-m .alz-hd-phone {
@@ -531,6 +532,11 @@
 
     html.alz-ph:not(.alz-ios) .alz-hd-bottom {
       padding: calc(12 * var(--px)) calc(14 * var(--px));
+    }
+
+    html.alz-ph:not(.alz-ios) .alz-hd-owner {
+      font-size: calc(17.5 * var(--px));
+      letter-spacing: 0.025em;
     }
 
     html.alz-ph:not(.alz-ios) .alz-hd-seal {
@@ -567,6 +573,7 @@
 
     html.alz-m.alz-tab .alz-hd-owner {
       font-size: calc(22 * var(--px));
+      letter-spacing: 0.035em;
     }
 
     html.alz-m.alz-tab .alz-hd-phone {
@@ -1491,7 +1498,7 @@
     }
 
     /* ===================================================================
-       3. SOLID BLACK 2-ROW NAVIGATION BAR
+       3. SOLID BLACK 4-BUTTON NAVIGATION BAR (HOME, SERVICES, GALLERY, QUOTE)
        =================================================================== */
     .alz-nav {
       flex: 0 0 auto;
@@ -1499,91 +1506,29 @@
       background: #000000;
     }
 
-    /* Row 1: Gallery + Quote */
-    .alz-nav-row1 {
-      width: 100%;
-      background: #000000;
-      border-bottom: none;
-      padding: calc(6 * var(--px)) 23%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: calc(8 * var(--px));
-    }
-
-    /* Landscape Tablet */
-    html.alz-mt:not(.alz-m) .alz-nav-row1 {
-      padding: calc(6 * var(--px)) 16%;
-    }
-
-    /* Portrait Mobile / Tablet */
-    html.alz-m .alz-nav-row1 {
-      padding: calc(6 * var(--px)) calc(12 * var(--px));
-    }
-
-    .alz-nav-pill {
-      appearance: none;
-      -webkit-appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: calc(7 * var(--px));
-      min-width: calc(118 * var(--px));
-      height: calc(34 * var(--px));
-      padding: 0 calc(16 * var(--px));
-      border-radius: 999px;
-      background: #000000;
-      color: #FFFFFF;
-      border: calc(2.2 * var(--px)) solid rgba(255, 255, 255, 0.94);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: calc(13.5 * var(--px));
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: none;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-
-    html.alz-m .alz-nav-pill {
-      min-width: calc(104 * var(--px));
-      height: calc(34 * var(--px));
-      padding: 0 calc(13 * var(--px));
-      font-size: calc(13 * var(--px));
-    }
-
-    .alz-nav-pill svg {
-      width: calc(16 * var(--px));
-      height: calc(16 * var(--px));
-      fill: currentColor;
-      flex: 0 0 auto;
-    }
-
-    .alz-nav-pill.is-active {
-      background: var(--nav-gold);
-      border-color: var(--nav-gold);
-      color: #0b140d;
-      box-shadow: none;
-    }
-
-    /* Row 2: Home circle + Services circle */
     .alz-nav-row2 {
       width: 100%;
+      max-width: calc(920 * var(--px));
+      margin: 0 auto;
       background: #000000;
       height: calc(86 * var(--px));
-      padding: 0 27%;
-      display: flex;
+      padding: 0 calc(24 * var(--px));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      justify-content: space-around;
+      justify-items: center;
     }
 
     /* Landscape Tablet */
     html.alz-mt:not(.alz-m) .alz-nav-row2 {
-      padding: 0 22%;
+      max-width: calc(760 * var(--px));
+      padding: 0 calc(20 * var(--px));
     }
 
     /* Portrait Mobile / Tablet */
     html.alz-m .alz-nav-row2 {
-      padding: 0;
+      max-width: 100%;
+      padding: 0 calc(8 * var(--px));
     }
 
     .alz-nav-circle-btn {
@@ -1591,7 +1536,7 @@
       -webkit-appearance: none;
       background: transparent;
       border: 0;
-      padding: calc(4 * var(--px)) calc(14 * var(--px));
+      padding: calc(4 * var(--px)) calc(6 * var(--px));
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -2029,26 +1974,8 @@
       </a>
     </div>
 
-    <!-- 3. SOLID BLACK 2-ROW NAVIGATION BAR -->
+    <!-- 3. SOLID BLACK 4-BUTTON NAVIGATION BAR -->
     <nav class="alz-nav" aria-label="Primary Navigation">
-      <!-- Row 1: Gallery Pill + Quote Pill -->
-      <div class="alz-nav-row1">
-        <button type="button" class="alz-nav-pill" id="navGalleryBtn" data-page="2" aria-label="Gallery">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm5.2 2a2 2 0 100 4 2 2 0 000-4zM5.2 18.2h13.6l-4.2-6.1-2.6 3.5-1.9-2.2-4.9 4.8z" />
-          </svg>
-          <span>Gallery</span>
-        </button>
-
-        <button type="button" class="alz-nav-pill" id="navQuoteBtn" data-page="3" aria-label="Quote">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5 2h9l5 5v13a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2zm8.5 1.8v3.7h3.7l-3.7-3.7zM7 10.2h6.5v1.8H7v-1.8zm0 3.4h10v1.8H7v-1.8zm0 3.4h10v1.8H7V17z" />
-          </svg>
-          <span>Quote</span>
-        </button>
-      </div>
-
-      <!-- Row 2: Home Circle + Services Circle -->
       <div class="alz-nav-row2">
         <button type="button" class="alz-nav-circle-btn is-active" id="navHomeBtn" data-page="0" aria-label="Home">
           <span class="alz-nav-circle">
@@ -2066,6 +1993,24 @@
             </svg>
           </span>
           <span class="alz-nav-circle-label">Services</span>
+        </button>
+
+        <button type="button" class="alz-nav-circle-btn" id="navGalleryBtn" data-page="2" aria-label="Gallery">
+          <span class="alz-nav-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm5.2 2a2 2 0 100 4 2 2 0 000-4zM5.2 18.2h13.6l-4.2-6.1-2.6 3.5-1.9-2.2-4.9 4.8z" />
+            </svg>
+          </span>
+          <span class="alz-nav-circle-label">Gallery</span>
+        </button>
+
+        <button type="button" class="alz-nav-circle-btn" id="navQuoteBtn" data-page="3" aria-label="Quote">
+          <span class="alz-nav-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5 2h9l5 5v13a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2zm8.5 1.8v3.7h3.7l-3.7-3.7zM7 10.2h6.5v1.8H7v-1.8zm0 3.4h10v1.8H7v-1.8zm0 3.4h10v1.8H7V17z" />
+            </svg>
+          </span>
+          <span class="alz-nav-circle-label">Quote</span>
         </button>
       </div>
     </nav>
@@ -2164,8 +2109,8 @@
       featuredServiceCards: [
         { title: 'Fire Pits', img: '/src/assets/images/promax_fire_pits_1798483259833.jpg', galleryIndex: 1 },
         { title: 'Bush Trimming', img: '/src/assets/images/promax_bush_trimming_1798483256877.jpg', galleryIndex: 2 },
-        { title: 'Mulching Landscaping', img: '/src/assets/images/promax_mulching_beds_1798483259868.jpg', galleryIndex: 4 },
-        { title: 'Sod Installation', img: '/src/assets/images/promax_sod_wide_1798660499755.jpg', galleryIndex: 5 }
+        { title: 'Mulching', img: '/src/assets/images/promax_mulching_beds_1798483259868.jpg', galleryIndex: 4 },
+        { title: 'Sod Installation', img: '/src/assets/images/promax_sod_notruck_wide_1798737009056.jpg', galleryIndex: 5 }
       ],
 
       galleryPhotos: [
@@ -2205,14 +2150,14 @@
           type: 'image',
           src: '/src/assets/images/promax_mulching_beds_1798483259868.jpg',
           mobileSrc: '/src/assets/images/promax_gal_mulch_4x5.jpg',
-          caption: 'Mulching Landscaping & Clean Bed Edging',
+          caption: 'Mulching & Clean Bed Edging',
           focal: '50% 50%',
           mobileFocal: '50% 55%'
         },
         {
           type: 'image',
-          src: '/src/assets/images/promax_sod_wide_1798660499755.jpg',
-          mobileSrc: '/src/assets/images/promax_gal_sod_4x5.jpg',
+          src: '/src/assets/images/promax_sod_notruck_wide_1798737009056.jpg',
+          mobileSrc: '/src/assets/images/promax_sod_notruck_mobile_1798737008632.jpg',
           caption: 'Professional Sod Installation & Lawn Prep',
           focal: '50% 68%',
           mobileFocal: '50% 22%'
